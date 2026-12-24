@@ -264,7 +264,7 @@
                         </label>
                         <div class="pm-input-wrap">
                             <i class="fa-solid fa-heading pm-input-icon"></i>
-                            <input type="text" name="title" id="add_title" class="pm-input" placeholder="e.g. Amber's Roots 100% Herbal Hair Growth Oil" required>
+                            <input type="text" name="title" id="add_title" class="pm-input" placeholder="e.g. Ambers Roots 100% Herbal Hair Growth Oil" required>
                         </div>
                     </div>
 
@@ -979,7 +979,7 @@
 @push('styles')
 <style>
 /* ==========================================================================
-   AMBER'S ROOTS - PREMIUM PRODUCT MANAGEMENT MODAL SUITE
+   AMBERS ROOTS - PREMIUM PRODUCT MANAGEMENT MODAL SUITE
    ========================================================================== */
 
 /* Modal Dialog Sizing & Aesthetics */

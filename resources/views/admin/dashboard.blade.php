@@ -84,11 +84,11 @@
 </div>
 
 <!-- Quick Actions Banner -->
-<div class="db-panel" style="background: linear-gradient(135deg, #151822, #0d0f15); border-left: 4px solid var(--db-gold);">
-    <div class="db-panel-header">
+<div class="quick-actions-panel">
+    <div class="db-panel-header" style="background: transparent; border: none; padding: 0 0 16px;">
         <div>
             <div class="panel-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Executive Management Commands</div>
-            <p style="font-size: 0.8rem; color: var(--db-text-muted); margin-top: 4px;">Direct shortcuts for inventory control, discount sales, customer reviews and orders</p>
+            <p style="font-size: 0.82rem; color: #cbd5e1; margin-top: 4px;">Direct shortcuts for inventory control, discount sales, customer reviews and orders</p>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
             <a href="{{ route('admin.inventory') }}" class="btn-db btn-db-gold">
@@ -112,7 +112,7 @@
     </div>
 </div>
 
-<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+<div class="dashboard-split-grid">
     <!-- Recent Orders Panel -->
     <div class="db-panel">
         <div class="db-panel-header">
@@ -184,7 +184,15 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" style="text-align: center; color: var(--db-text-dim); padding: 32px;">No orders found.</td>
+                            <td colspan="6" style="padding: 0;">
+                                <div class="db-empty-state">
+                                    <div class="db-empty-icon">
+                                        <i class="fa-solid fa-bag-shopping"></i>
+                                    </div>
+                                    <h4 class="db-empty-title">No Customer Orders Yet</h4>
+                                    <p class="db-empty-sub">When customer orders are placed on the store or via WhatsApp, they will appear here instantly with real-time status.</p>
+                                </div>
+                            </td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -373,9 +381,14 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" style="text-align: center; color: var(--db-text-dim); padding: 32px;">
-                            <i class="fa-solid fa-inbox" style="font-size: 1.5rem; margin-bottom: 8px; display: block; opacity: 0.5;"></i>
-                            No customer inquiries received yet. Inquiries submitted via Contact Page will appear here automatically.
+                        <td colspan="7" style="padding: 0;">
+                            <div class="db-empty-state">
+                                <div class="db-empty-icon">
+                                    <i class="fa-solid fa-headset"></i>
+                                </div>
+                                <h4 class="db-empty-title">No Customer Inquiries Pending</h4>
+                                <p class="db-empty-sub">Customer consultation queries and contact form messages submitted via the website will appear here automatically for one-click WhatsApp response.</p>
+                            </div>
                         </td>
                     </tr>
                 @endforelse

@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes - Amber's Roots
+| Web Routes - Ambers Roots
 |--------------------------------------------------------------------------
 */
 
@@ -116,6 +116,48 @@ Route::get('/about', function () {
 // Contact Page & Client Form Submission
 Route::get('/contact', [\App\Http\Controllers\ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'submit'])->name('contact.submit');
+
+// Dynamic XML Sitemap for Google Search Console & Crawlers
+Route::get('/sitemap.xml', function () {
+    $staticPages = [
+        ['loc' => url('/'), 'changefreq' => 'daily', 'priority' => '1.0', 'lastmod' => now()->format('Y-m-d')],
+        ['loc' => url('/products'), 'changefreq' => 'daily', 'priority' => '0.9', 'lastmod' => now()->format('Y-m-d')],
+        ['loc' => url('/about'), 'changefreq' => 'monthly', 'priority' => '0.7', 'lastmod' => null],
+        ['loc' => url('/contact'), 'changefreq' => 'monthly', 'priority' => '0.6', 'lastmod' => null],
+    ];
+
+    $urls = $staticPages;
+    try {
+        if (\Illuminate\Support\Facades\Schema::hasTable('products')) {
+            foreach (\App\Models\Product::active()->get() as $product) {
+                $urls[] = [
+                    'loc' => url('/product/' . $product->slug),
+                    'changefreq' => 'weekly',
+                    'priority' => '0.9',
+                    'lastmod' => optional($product->updated_at)->format('Y-m-d'),
+                ];
+            }
+        }
+    } catch (\Throwable $e) {
+        // Return static pages if DB is unavailable
+    }
+
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    foreach ($urls as $item) {
+        $xml .= "    <url>\n";
+        $xml .= '        <loc>' . htmlspecialchars((string) $item['loc'], ENT_XML1, 'UTF-8') . "</loc>\n";
+        if (!empty($item['lastmod'])) {
+            $xml .= '        <lastmod>' . htmlspecialchars((string) $item['lastmod'], ENT_XML1, 'UTF-8') . "</lastmod>\n";
+        }
+        $xml .= '        <changefreq>' . htmlspecialchars((string) $item['changefreq'], ENT_XML1, 'UTF-8') . "</changefreq>\n";
+        $xml .= '        <priority>' . htmlspecialchars((string) $item['priority'], ENT_XML1, 'UTF-8') . "</priority>\n";
+        $xml .= "    </url>\n";
+    }
+    $xml .= "</urlset>\n";
+
+    return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+})->name('sitemap');
 
 /*
 |--------------------------------------------------------------------------

@@ -1,2 +1,10 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin
+Disallow: /employee
+Disallow: /login
+Disallow: /cart
+Disallow: /checkout
+Disallow: /api
+
+Sitemap: https://ambersroots.com/sitemap.xml

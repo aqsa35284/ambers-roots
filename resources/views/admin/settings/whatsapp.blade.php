@@ -24,7 +24,7 @@
             </div>
 
             <div>
-                <a href="https://wa.me/{{ $whatsappNumber }}?text={{ rawurlencode("Test message from Amber's Roots admin dashboard.") }}" target="_blank" class="btn-db" style="background: #25d366; color: #ffffff; padding: 10px 20px; font-weight: 700;">
+                <a href="https://wa.me/{{ $whatsappNumber }}?text={{ rawurlencode("Test message from Ambers Roots admin dashboard.") }}" target="_blank" class="btn-db" style="background: #25d366; color: #ffffff; padding: 10px 20px; font-weight: 700;">
                     <i class="fa-brands fa-whatsapp"></i> Test WhatsApp Link
                 </a>
             </div>

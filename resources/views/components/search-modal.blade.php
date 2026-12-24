@@ -14,7 +14,7 @@
         <div class="rm-search-body">
             <div class="rm-search-tags-title">Popular Searches</div>
             <div class="rm-search-tags">
-                <span class="rm-tag-chip">Amber's Roots Hair Oil</span>
+                <span class="rm-tag-chip">Ambers Roots Hair Oil</span>
                 <span class="rm-tag-chip">Anti Hairfall Shampoo</span>
                 <span class="rm-tag-chip">Herbal Scalp Serum</span>
                 <span class="rm-tag-chip">Organic Face Wash</span>
@@ -30,13 +30,13 @@
                         <i class="fa-solid fa-bottle-droplet"></i>
                     </div>
                     <div class="rm-quick-product-info">
-                        <div class="rm-quick-product-title">Amber's Roots 100% Herbal Hair Growth Oil (200ml)</div>
+                        <div class="rm-quick-product-title">Ambers Roots 100% Herbal Hair Growth Oil (200ml)</div>
                         <div class="rm-quick-product-price">Rs. 2,450 <span style="text-decoration: line-through; color: #94a3b8; font-size: 0.8rem; margin-left: 6px;">Rs. 3,200</span></div>
                     </div>
                 </a>
                 <button type="button" class="rm-btn-primary" style="padding: 8px 16px; font-size: 0.8rem;" 
                         data-add-to-cart 
-                        data-product-title="Amber's Roots 100% Herbal Hair Growth Oil" 
+                        data-product-title="Ambers Roots 100% Herbal Hair Growth Oil" 
                         data-product-price="Rs. 2,450"
                         data-product-slug="rivaaj-mahal-hair-oil"
                         data-product-icon="fa-bottle-droplet">

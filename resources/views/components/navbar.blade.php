@@ -2,24 +2,34 @@
 <div class="rm-announcement-bar">
     <div class="rm-announcement-container">
         <div class="rm-announcement-left">
+            @if(!empty($storePhone) || !empty($whatsappNumber))
             <span class="rm-announcement-item">
                 <i class="fa-solid fa-phone"></i>
-                <a href="tel:{{ $whatsappNumber ?? '923272222180' }}">{{ $storePhone ?? '+92 327 2222180' }}</a>
+                <a href="tel:{{ $storePhone ?: $whatsappNumber }}">{{ $storePhone ?: ('+' . $whatsappNumber) }}</a>
             </span>
+            @endif
+            @if(!empty($whatsappNumber))
             <span class="rm-announcement-item">
                 <i class="fa-brands fa-whatsapp"></i>
-                <a href="https://wa.me/{{ $whatsappNumber ?? '923272222180' }}" target="_blank">WhatsApp Support</a>
+                <a href="https://wa.me/{{ $whatsappNumber }}" target="_blank" rel="noopener">WhatsApp Support</a>
             </span>
+            @endif
+            @if(empty($storePhone) && empty($whatsappNumber))
+            <span class="rm-announcement-item">
+                <i class="fa-solid fa-leaf"></i>
+                <span>100% Qudrati &bull; Koi Chemical Nahi</span>
+            </span>
+            @endif
         </div>
 
         <div class="rm-announcement-center">
-            <span>{!! $announcementText ?? 'Trusted by 50,000+ customers across Pakistan &bull; 4.9★ rating' !!}</span>
+            <span>{!! $announcementText ?? '15 Oils &amp; 20+ Jari Botiyan &bull; 100% Khalis Herbal Hair Oil &bull; Poore Pakistan Mein Free COD' !!}</span>
         </div>
 
         <div class="rm-announcement-right">
             <span class="rm-announcement-item">
                 <i class="fa-solid fa-truck-fast"></i>
-                <span>Free Express Shipping (COD)</span>
+                <span>Poore Pakistan Mein Free Delivery (COD)</span>
             </span>
         </div>
     </div>
@@ -36,9 +46,9 @@
         </button>
 
         <!-- Brand Logo -->
-        <a href="{{ url('/') }}" class="rm-logo-link" aria-label="Amber's Roots Herbal Hair Oil">
+        <a href="{{ url('/') }}" class="rm-logo-link" aria-label="Ambers Roots Herbal Hair Oil">
             <img src="{{ asset('assets/Logos/logo-trimmed.png') }}" 
-                 alt="Amber's Roots Herbal Hair Oil" 
+                 alt="Ambers Roots Herbal Hair Oil" 
                  class="rm-navbar-logo"
                  onerror="this.onerror=null; this.src='{{ asset('assets/Logos/Logos/Ambers Roots Herbal Hair Oil Logo.png') }}';" />
         </a>
@@ -95,7 +105,7 @@
         <div class="rm-mobile-header">
             <a href="{{ url('/') }}" style="display: flex; align-items: center; text-decoration: none;">
                 <img src="{{ asset('assets/Logos/logo-trimmed.png') }}" 
-                     alt="Amber's Roots" 
+                     alt="Ambers Roots" 
                      class="rm-mobile-logo"
                      onerror="this.onerror=null; this.src='{{ asset('assets/Logos/Logos/Ambers Roots Herbal Hair Oil Logo.png') }}';" />
             </a>
@@ -135,9 +145,11 @@
                 <i class="fa-regular fa-user"></i>
                 <span>Sign In / Register</span>
             </button>
+            @if(!empty($storePhone) || !empty($whatsappNumber))
             <div style="font-size: 0.8125rem; color: #64748b; text-align: center; margin-top: 6px;">
-                <i class="fa-solid fa-phone" style="color: var(--rm-gold-dark);"></i> {{ $storePhone ?? '+92 327 2222180' }}
+                <i class="fa-solid fa-phone" style="color: var(--rm-gold-dark);"></i> {{ $storePhone ?: ('+' . $whatsappNumber) }}
             </div>
+            @endif
         </div>
     </div>
 </div>

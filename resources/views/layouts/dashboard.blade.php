@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Portal') &bull; Amber’s Roots Operations</title>
+    <title>@yield('title', 'Portal') &bull; Ambers Roots Operations</title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
@@ -18,9 +18,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
     <!-- Dashboard Stylesheet -->
-    <link rel="stylesheet" href="{{ asset('css/dashboard-theme.css') }}?v=1.1">
+    <link rel="stylesheet" href="{{ asset('css/dashboard-theme.css') }}?v={{ time() }}">
     <!-- Amber Custom Alerts & Modals Stylesheet -->
-    <link rel="stylesheet" href="{{ asset('css/amber-alerts.css') }}?v=1.1">
+    <link rel="stylesheet" href="{{ asset('css/amber-alerts.css') }}?v={{ time() }}">
     @stack('styles')
 </head>
 <body class="dashboard-body">
@@ -54,20 +54,27 @@
     @endif
 
     <div class="dashboard-wrapper">
+        <!-- Mobile Sidebar Backdrop Overlay -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
         <!-- Sidebar Navigation -->
         <aside class="dashboard-sidebar" id="dashboardSidebar">
             <!-- Sidebar Brand -->
             <div class="sidebar-brand">
-                <div class="brand-crest" style="background: transparent; border: none; box-shadow: none; width: auto; height: auto;">
-                    <img src="{{ asset('assets/Logos/logo-emblem-light.png') }}" 
-                         alt="Amber's Roots" 
-                         style="width: 38px; height: 38px; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(201, 147, 27, 0.45));"
-                         onerror="this.onerror=null; this.src='{{ asset('assets/Logos/logo-emblem-trimmed.png') }}';" />
-                </div>
-                <div class="brand-info">
-                    <h4>Amber’s<span>Roots</span></h4>
-                    <span class="brand-role-pill role-admin"><i class="fa-solid fa-sliders"></i> Operations Portal</span>
-                </div>
+                <a href="{{ route('admin.dashboard') }}" class="sidebar-brand-link">
+                    <div class="brand-crest">
+                        <img src="{{ asset('assets/Logos/logo-emblem-light.png') }}" 
+                             alt="Ambers Roots" 
+                             onerror="this.onerror=null; this.src='{{ asset('assets/Logos/logo-emblem-trimmed.png') }}';" />
+                    </div>
+                    <div class="brand-info">
+                        <h4 class="brand-title">Ambers<span>Roots</span></h4>
+                        <span class="brand-role-pill role-admin"><i class="fa-solid fa-shield-halved"></i> Admin Portal</span>
+                    </div>
+                </a>
+                <button type="button" class="btn-close-sidebar" id="closeMobileSidebar" aria-label="Close sidebar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
 
             <!-- Sidebar Menu Links -->
@@ -137,19 +144,19 @@
                 <div class="menu-category-label">External</div>
                 <a href="{{ route('home') }}" target="_blank" class="sidebar-nav-link">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    <span>Live Amber's Roots Store</span>
+                    <span>Live Ambers Roots Store</span>
                 </a>
             </nav>
 
-            <!-- Sidebar User Profile Footer (Anonymous - No Personal Names) -->
+            <!-- Sidebar User Profile Footer -->
             <div class="sidebar-footer">
                 <div class="user-mini-card">
                     <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(201, 147, 27, 0.15); border: 1.5px solid var(--db-gold); display: flex; align-items: center; justify-content: center; color: var(--db-gold); font-size: 0.95rem; flex-shrink: 0;">
                         <i class="fa-solid fa-user-shield"></i>
                     </div>
                     <div class="user-mini-info">
-                        <div class="user-mini-name" style="font-weight: 700; color: #fff;">Operations Workspace</div>
-                        <div class="user-mini-role" style="font-size: 0.72rem; color: #34d399;"><i class="fa-solid fa-circle" style="font-size: 0.5rem;"></i> Active Session</div>
+                        <div class="user-mini-name" style="font-weight: 700; color: #fff;">{{ $currentUser->name ?? "Ambers Roots Administrator" }}</div>
+                        <div class="user-mini-role" style="font-size: 0.72rem; color: #34d399;"><i class="fa-solid fa-circle" style="font-size: 0.5rem;"></i> {{ $currentUser->email ?? "admin@ambersroots.com" }}</div>
                     </div>
                 </div>
             </div>
@@ -160,20 +167,39 @@
             <!-- Header Bar -->
             <header class="dashboard-header">
                 <div class="header-left">
-                    <button type="button" class="btn-db btn-db-outline" id="toggleMobileSidebar" style="padding: 8px 12px; display: none;">
+                    <button type="button" class="btn-db btn-db-outline btn-mobile-menu" id="toggleMobileSidebar" aria-label="Open Navigation">
                         <i class="fa-solid fa-bars"></i>
                     </button>
+                    <div class="header-brand-mobile">
+                        <img src="{{ asset('assets/Logos/logo-emblem-light.png') }}" 
+                             alt="Ambers Roots" 
+                             class="mobile-header-emblem" 
+                             onerror="this.onerror=null; this.src='{{ asset('assets/Logos/logo-emblem-trimmed.png') }}';" />
+                        <span class="mobile-brand-title">Ambers<span>Roots</span></span>
+                    </div>
                     <div class="header-title-group">
-                        <h2>@yield('header_title', 'Dashboard')</h2>
-                        <p>@yield('header_subtitle', "Amber's Roots Operations Platform")</p>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <img src="{{ asset('assets/Logos/logo-emblem-light.png') }}" 
+                                 alt="Ambers Roots" 
+                                 class="desktop-header-emblem" 
+                                 onerror="this.onerror=null; this.src='{{ asset('assets/Logos/logo-emblem-trimmed.png') }}';" />
+                            <h2 class="header-title">@yield('header_title', 'Dashboard')</h2>
+                            <span class="brand-role-pill role-admin header-desktop-pill">Ambers Roots Official</span>
+                        </div>
+                        <p class="header-subtitle">@yield('header_subtitle', "Ambers Roots Official Operations Platform")</p>
                     </div>
                 </div>
 
                 <div class="header-right">
+                    <a href="{{ route('home') }}" target="_blank" class="btn-db btn-db-outline header-store-btn" title="View live storefront">
+                        <i class="fa-solid fa-store"></i>
+                        <span>Live Store</span>
+                    </a>
+
                     <!-- Status indicator -->
                     @if($currentUser->status === 'active')
                         <span class="status-badge badge-active">
-                            <span style="width: 6px; height: 6px; border-radius: 50%; background: #34d399;"></span> Active
+                            <span class="pulse-dot"></span> Active
                         </span>
                     @else
                         <span class="status-badge badge-kicked">
@@ -240,22 +266,46 @@
         </script>
     @endif
 
-    <!-- Scripts -->
+    <!-- Mobile Navigation & Sidebar Scripts -->
     <script>
-        // Mobile sidebar toggle
         const toggleBtn = document.getElementById('toggleMobileSidebar');
+        const closeBtn = document.getElementById('closeMobileSidebar');
         const sidebar = document.getElementById('dashboardSidebar');
-        if (toggleBtn && sidebar) {
-            if (window.innerWidth <= 900) {
-                toggleBtn.style.display = 'inline-flex';
-            }
-            window.addEventListener('resize', () => {
+        const backdrop = document.getElementById('sidebarBackdrop');
+
+        function checkMobileToggle() {
+            if (toggleBtn) {
                 toggleBtn.style.display = window.innerWidth <= 900 ? 'inline-flex' : 'none';
-            });
-            toggleBtn.addEventListener('click', () => {
-                sidebar.classList.toggle('mobile-open');
-            });
+            }
         }
+
+        function openSidebar() {
+            if (sidebar) sidebar.classList.add('mobile-open');
+            if (backdrop) backdrop.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSidebar() {
+            if (sidebar) sidebar.classList.remove('mobile-open');
+            if (backdrop) backdrop.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        if (toggleBtn) toggleBtn.addEventListener('click', openSidebar);
+        if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+        if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+        // Auto close on navigation click on mobile
+        document.querySelectorAll('.sidebar-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 900) {
+                    closeSidebar();
+                }
+            });
+        });
+
+        window.addEventListener('resize', checkMobileToggle);
+        document.addEventListener('DOMContentLoaded', checkMobileToggle);
     </script>
     @stack('scripts')
 </body>

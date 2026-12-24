@@ -18,10 +18,10 @@ class ContactController extends Controller
      */
     public function index(): View
     {
-        $whatsappNumber = Setting::get('whatsapp_number', '923272222180');
-        $storePhone = Setting::get('store_phone', '+92 327 2222180');
-        $storeEmail = Setting::get('store_email', 'info@ambersroots.com');
-        $storeAddress = Setting::get('store_address', 'Big City Plaza Laboratory');
+        $whatsappNumber = Setting::get('whatsapp_number', '');
+        $storePhone = Setting::get('store_phone', '');
+        $storeEmail = Setting::get('store_email', '');
+        $storeAddress = Setting::get('store_address', '');
 
         return view('contact', compact('whatsappNumber', 'storePhone', 'storeEmail', 'storeAddress'));
     }

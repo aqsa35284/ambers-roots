@@ -129,7 +129,7 @@
                             @endif
                         </td>
                         <td style="text-align: right;">
-                            <a href="https://wa.me/{{ $waPhone }}?text={{ rawurlencode("Assalam-o-Alaikum {$c->customer_name}! This is Amber's Roots Official Store. Thank you for shopping with us.") }}" target="_blank" class="btn-db btn-db-outline" style="color: #25d366; border-color: rgba(37, 211, 102, 0.4); padding: 5px 12px; font-size: 0.78rem;">
+                            <a href="https://wa.me/{{ $waPhone }}?text={{ rawurlencode("Hello {$c->customer_name}! This is Ambers Roots Official Store. Thank you for shopping with us.") }}" target="_blank" class="btn-db btn-db-outline" style="color: #25d366; border-color: rgba(37, 211, 102, 0.4); padding: 5px 12px; font-size: 0.78rem;">
                                 <i class="fa-brands fa-whatsapp"></i> Chat
                             </a>
                         </td>

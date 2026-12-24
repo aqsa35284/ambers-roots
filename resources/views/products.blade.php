@@ -1,58 +1,230 @@
 @extends('layouts.app')
 
-@section('title', "All Herbal Formulations – Amber's Roots | Pure Herbs, Pure Results")
+@section('title', "Organic Herbal Hair Oils in Pakistan – Amber's Roots Collection")
+@section('meta_description', "Shop Amber's Roots 100% Natural Herbal Hair Oil made with 15 oils & 20+ herbs (Amla, Reetha, Shikakai, Kalonji, Fenugreek, Curry Leaves, Aloe Vera). Free Cash on Delivery in Pakistan.")
+@section('og_title', "Organic Herbal Hair Oils in Pakistan – Amber's Roots Collection")
 
 @section('content')
 <!-- Luxury Catalog Hero Banner -->
 <section class="rm-catalog-hero">
+    <!-- NEW: animated light rays + floating herbs (decorative) -->
+    <div class="rm-pg-rays" aria-hidden="true"></div>
+    <div class="rm-pg-fx" id="rmCatalogFx" aria-hidden="true"></div>
+
     <div class="rm-catalog-hero-inner">
-        <!-- Breadcrumb -->
-        <nav class="rm-catalog-breadcrumb" aria-label="Breadcrumb">
-            <a href="{{ url('/') }}"><i class="fa-solid fa-house"></i> Home</a>
-            <span class="rm-breadcrumb-sep">/</span>
-            <span class="rm-breadcrumb-active">All Formulations</span>
-        </nav>
-
-        <!-- Royal Badge -->
-        <div class="rm-catalog-badge">
-            <i class="fa-solid fa-crown"></i>
-            <span>100% Pure Organic Ayurvedic Formulations</span>
-        </div>
-
         <!-- Main Headline -->
         <h1 class="rm-catalog-title">
-            The Royal Botanical Collection
+            Amber's Roots Herbal Collection
         </h1>
 
         <p class="rm-catalog-subtitle">
-            Mazboot, chamakdaar aur sehatmand baal – handcrafted with 21 rare wild-harvested Eastern herbs and cold-pressed botanical oils. 
-            Clinically formulated to stop hair fall, eliminate dandruff, and stimulate thick new hair growth.
+            15 mukhtalif qudrati oils aur 20+ taaqatwar jari botiyon ka shandaar imtizaaj &mdash; jo baal girna aur khushki 90% tak kam kare aur baalon ko qudrati mazbooti de.
         </p>
 
         <!-- Key Trust Pillars Ribbon -->
         <div class="rm-catalog-pillars">
             <div class="rm-pillar-item">
                 <i class="fa-solid fa-leaf"></i>
-                <span>100% Herbal & Sulfate-Free</span>
+                <span>100% Qudrati &bull; Koi Chemical Nahi</span>
             </div>
             <div class="rm-pillar-item">
-                <i class="fa-solid fa-truck-fast"></i>
-                <span>Free Express Shipping (Rs. 3,000+)</span>
+                <i class="fa-solid fa-seedling"></i>
+                <span>15 Oils &amp; 20+ Jari Botiyan</span>
             </div>
             <div class="rm-pillar-item">
                 <i class="fa-solid fa-money-bill-wave"></i>
-                <span>Cash on Delivery Anywhere in Pakistan</span>
+                <span>Poore Pakistan Mein Cash on Delivery</span>
             </div>
             <div class="rm-pillar-item">
-                <i class="fa-solid fa-shield-halved"></i>
-                <span>100% Moneyback Promise</span>
+                <i class="fa-solid fa-box-open"></i>
+                <span>Open Parcel Check Allowed</span>
             </div>
         </div>
     </div>
 </section>
 
+<!-- NEW: Benefits ticker strip -->
+<div class="rm-pg-ticker" aria-label="Store benefits">
+    <div class="rm-pg-ticker-track">
+        <span class="rm-pg-ticker-item"><i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery Across Pakistan</span><span class="rm-pg-ticker-sep">&#10022;</span><span class="rm-pg-ticker-item"><i class="fa-solid fa-box-open"></i> Open Parcel Allowed</span><span class="rm-pg-ticker-sep">&#10022;</span><span class="rm-pg-ticker-item"><i class="fa-solid fa-leaf"></i> 15 Oils &amp; 20+ Jari Botiyan</span><span class="rm-pg-ticker-sep">&#10022;</span><span class="rm-pg-ticker-item"><i class="fa-solid fa-ban"></i> Koi Chemical Nahi &bull; Koi Side Effect Nahi</span><span class="rm-pg-ticker-sep">&#10022;</span><span class="rm-pg-ticker-item"><i class="fa-solid fa-shield-halved"></i> 7-Din Return Guarantee</span><span class="rm-pg-ticker-sep">&#10022;</span>
+        <span aria-hidden="true" style="display: contents;"><span class="rm-pg-ticker-item"><i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery Across Pakistan</span><span class="rm-pg-ticker-sep">&#10022;</span><span class="rm-pg-ticker-item"><i class="fa-solid fa-box-open"></i> Open Parcel Allowed</span><span class="rm-pg-ticker-sep">&#10022;</span><span class="rm-pg-ticker-item"><i class="fa-solid fa-leaf"></i> 15 Oils &amp; 20+ Jari Botiyan</span><span class="rm-pg-ticker-sep">&#10022;</span><span class="rm-pg-ticker-item"><i class="fa-solid fa-ban"></i> Koi Chemical Nahi &bull; Koi Side Effect Nahi</span><span class="rm-pg-ticker-sep">&#10022;</span><span class="rm-pg-ticker-item"><i class="fa-solid fa-shield-halved"></i> 7-Din Return Guarantee</span><span class="rm-pg-ticker-sep">&#10022;</span></span>
+    </div>
+</div>
+
+@php
+    $rmSpot = collect($products ?? [])->first();
+    $rmSingle = count($products ?? []) === 1 && $rmSpot;
+    $rmHerbs = [];
+    $rmBenefits = [];
+    if ($rmSingle) {
+        $rmHerbs = array_values(array_filter(array_map('trim', explode(',', $rmSpot['ingredients'] ?? ''))));
+        $rmBenefits = array_slice((array) ($rmSpot['benefits'] ?? []), 0, 4);
+    }
+    $rmOrbit = array_slice($rmHerbs, 0, 5);
+    $rmOrbitN = max(count($rmOrbit), 1);
+@endphp
+
+@if($rmSingle)
+{{-- NEW: Single-product spotlight (shown only while the store has exactly one product) --}}
+<section class="rm-spot">
+    <div class="rm-pg-rays" aria-hidden="true"></div>
+    <div class="rm-pg-fx" id="rmSpotFx" aria-hidden="true"></div>
+
+    <div class="rm-spot-inner">
+        <div class="rm-spot-visual">
+            <div class="rm-spot-stage">
+                <span class="rm-spot-glow" aria-hidden="true"></span>
+                <span class="rm-spot-ring" aria-hidden="true"></span>
+
+                @if(count($rmOrbit) > 0)
+                <div class="rm-spot-orbit" aria-hidden="true" style="--a: {{ 360 / $rmOrbitN }}deg;">
+                    @foreach($rmOrbit as $oi => $oh)
+                        <span class="rm-spot-arm" style="--i: {{ $oi }};"><span class="rm-spot-chip" style="--i: {{ $oi }};"><i class="fa-solid fa-leaf"></i> {{ $oh }}</span></span>
+                    @endforeach
+                </div>
+                @endif
+
+                @php
+                    $spotModel = $activeProducts->firstWhere('slug', $rmSpot['slug'] ?? '') ?? $activeProducts->first();
+                    $spotHasDiscount = $spotModel && $spotModel->hasActiveDiscount();
+                @endphp
+                @if($spotHasDiscount && !empty($rmSpot['discount']))
+                    <span class="rm-spot-discount"><i class="fa-solid fa-tag"></i> {{ $spotModel->discount_percent ? $spotModel->discount_percent . '% OFF' : $rmSpot['discount'] }}</span>
+                @endif
+                @if(isset($rmSpot['badge']))
+                    <span class="rm-spot-bestseller"><i class="fa-solid fa-crown"></i> {{ $rmSpot['badge'] }}</span>
+                @endif
+
+                <a href="{{ url('/product/' . $rmSpot['slug']) }}" class="rm-spot-imglink" aria-label="View {{ $rmSpot['title'] }} details">
+                    @if(!empty($rmSpot['image']))
+                        <img src="{{ str_starts_with($rmSpot['image'], 'http') ? $rmSpot['image'] : asset($rmSpot['image']) }}" alt="{{ $rmSpot['title'] }}" class="rm-spot-img">
+                    @else
+                        <i class="fa-solid {{ $rmSpot['icon'] ?? 'fa-bottle-droplet' }} rm-spot-icon"></i>
+                    @endif
+                </a>
+            </div>
+        </div>
+
+        <div class="rm-spot-info">
+            <span class="rm-spot-eyebrow"><i class="fa-solid fa-crown"></i> {{ $rmSpot['category_name'] ?? 'Signature Formula' }}</span>
+            <h2 class="rm-spot-title"><a href="{{ url('/product/' . $rmSpot['slug']) }}">{{ $rmSpot['title'] }}</a></h2>
+
+            <div class="rm-spot-rating">
+                <span class="rm-spot-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                <strong>{{ number_format($rmSpot['rating'] ?? 5, 1) }}</strong>
+                <span>({{ number_format($rmSpot['reviews_count'] ?? 0) }} reviews)</span>
+                <span class="rm-spot-vol"><i class="fa-solid fa-flask"></i> {{ $rmSpot['volume'] ?? '' }}</span>
+            </div>
+
+            <p class="rm-spot-desc">{{ $rmSpot['short_desc'] ?? '' }}</p>
+
+            <ul class="rm-spot-points">
+                @forelse($rmBenefits as $rmB)
+                    <li><i class="fa-solid fa-circle-check"></i> {{ $rmB }}</li>
+                @empty
+                    <li><i class="fa-solid fa-circle-check"></i> 15 qudrati oils aur 20+ taaqatwar jari botiyan</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Baal girna aur khushki 90% tak kam kare</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Naye baal ugaaye aur kharab baal repair kare</li>
+                    <li><i class="fa-solid fa-circle-check"></i> 100% qudrati &mdash; koi chemical ya side effect nahi</li>
+                @endforelse
+            </ul>
+
+            <div class="rm-spot-price">
+                <span class="rm-spot-price-now">Rs. {{ number_format($spotModel ? $spotModel->effective_price : ($rmSpot['price'] ?? 0)) }}</span>
+                @if($spotHasDiscount && !empty($rmSpot['original_price']) && $rmSpot['original_price'] > ($spotModel ? $spotModel->effective_price : ($rmSpot['price'] ?? 0)))
+                    <span class="rm-spot-price-old">Rs. {{ number_format($rmSpot['original_price'] ?? 0) }}</span>
+                    <span class="rm-spot-price-save">Save Rs. {{ number_format(($rmSpot['original_price'] ?? 0) - ($spotModel ? $spotModel->effective_price : ($rmSpot['price'] ?? 0))) }}</span>
+                @endif
+            </div>
+
+            <div class="rm-spot-btns">
+                <button type="button" class="rm-spot-btn-cart"
+                        data-add-to-cart
+                        data-product-title="{{ $rmSpot['title'] }}"
+                        data-product-price="Rs. {{ number_format($rmSpot['price'] ?? 0) }}"
+                        data-product-slug="{{ $rmSpot['slug'] }}"
+                        data-product-icon="{{ $rmSpot['icon'] ?? 'fa-bottle-droplet' }}"
+                        data-product-image="{{ asset($rmSpot['image'] ?? 'assets/product/1000082361.jpg') }}">
+                    <i class="fa-solid fa-bag-shopping"></i> <span>Add to Cart</span>
+                </button>
+                <a href="{{ url('/product/' . $rmSpot['slug']) }}" class="rm-spot-btn-view"><i class="fa-solid fa-eye"></i> Full Details</a>
+                @if(!empty($whatsappNumber))
+                <a href="https://wa.me/{{ $whatsappNumber }}?text={{ urlencode('Hello Amber\'s Roots! I would like to order ' . $rmSpot['title'] . ' with Cash on Delivery.') }}" target="_blank" class="rm-spot-btn-wa" aria-label="Order via WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                @endif
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- NEW: Why choose --}}
+<section class="rm-sx-sec is-cream">
+    <div class="rm-sx-wrap">
+        <div class="rm-sx-head">
+            <span class="rm-sx-eyebrow">Amber's Roots Kyun Sab Se Alag Hai</span>
+            <h2 class="rm-sx-h2">15 Oils. 20+ Jari Botiyan. Ek Hal.</h2>
+        </div>
+        <div class="rm-sx-grid4">
+            <div class="rm-sx-card"><div class="rm-sx-icon"><i class="fa-solid fa-fire-burner"></i></div><h4>Slow-Cooked Formula</h4><p>15 mukhtalif oils aur 20+ jari botiyon ko halki aanch par aahista paka kar tayar kiya jata hai.</p></div>
+            <div class="rm-sx-card"><div class="rm-sx-icon"><i class="fa-solid fa-shield-halved"></i></div><h4>90% Kam Hair Fall &amp; Khushki</h4><p>Jaron ko gehrai se ghiza de kar baal girna aur ziddi khushki mein waazeh kami laata hai.</p></div>
+            <div class="rm-sx-card"><div class="rm-sx-icon"><i class="fa-solid fa-seedling"></i></div><h4>Naye Baal &amp; Damage Repair</h4><p>Naye baal ugaane mein madad de, kharab baal theek kare aur do-munh wale baal khatam kare.</p></div>
+            <div class="rm-sx-card"><div class="rm-sx-icon"><i class="fa-solid fa-leaf"></i></div><h4>100% Khalis &amp; Mehfooz</h4><p>Bina kisi chemical ya side effect ke &mdash; har qism ke baalon ke liye bilkul mehfooz.</p></div>
+        </div>
+    </div>
+</section>
+
+@if(count($rmHerbs) > 0)
+{{-- NEW: What's inside (built from the product's ingredient list) --}}
+<section class="rm-sx-sec is-white">
+    <div class="rm-sx-wrap">
+        <div class="rm-sx-head">
+            <span class="rm-sx-eyebrow">Har Bottle Ke Andar</span>
+            <h2 class="rm-sx-h2">Qudrati Jari Botiyan &amp; Oils</h2>
+        </div>
+        <div class="rm-sx-herbs">
+            @foreach($rmHerbs as $hi => $herb)
+                <span class="rm-sx-herb" style="--d: {{ ($hi % 6) * 0.35 }}s;"><i class="fa-solid fa-seedling"></i> {{ $herb }}</span>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+{{-- NEW: How to use (steps are the same routine already shown on the product page) --}}
+<section class="rm-sx-sec is-cream">
+    <div class="rm-sx-wrap">
+        <div class="rm-sx-head">
+            <span class="rm-sx-eyebrow">Istemaal Ka Tareeqa</span>
+            <h2 class="rm-sx-h2">Aasaan 4-Step Hair Oil Routine</h2>
+        </div>
+        <div class="rm-sx-steps">
+            <div class="rm-sx-step"><div class="rm-sx-step-num">1</div><h4>Halki Garmaish</h4><p>5 se 10 ml oil hatheliyon mein le kar halka sa garam karein.</p></div>
+            <div class="rm-sx-step"><div class="rm-sx-step-num">2</div><h4>Jaron Mein Massage</h4><p>5 se 10 minute tak narmi se sar ki jild aur jaron mein massage karein.</p></div>
+            <div class="rm-sx-step"><div class="rm-sx-step-num">3</div><h4>Jazb Hone Dein</h4><p>Behtareen asar ke liye 2 se 3 ghante ya poori raat laga rehne dein.</p></div>
+            <div class="rm-sx-step"><div class="rm-sx-step-num">4</div><h4>Halke Shampoo Se Dho Lein</h4><p>Mild shampoo se dho lein. Behtareen nataij ke liye hafte mein 3 baar istemaal karein.</p></div>
+        </div>
+    </div>
+</section>
+
+{{-- NEW: FAQ (answers use details already shown on the product and checkout pages) --}}
+<section class="rm-sx-sec is-white">
+    <div class="rm-sx-wrap">
+        <div class="rm-sx-head">
+            <span class="rm-sx-eyebrow">Aam Sawalaat</span>
+            <h2 class="rm-sx-h2">Aap Ke Sawalon Ke Jawabaat</h2>
+        </div>
+        <div class="rm-sx-faq">
+            <details class="rm-sx-faq-item"><summary>Delivery mein kitne din lagte hain?</summary><p>Poore Pakistan mein 2 se 4 working days ke andar aap ke darwaze par muft delivery pohanch jati hai.</p></details>
+            <details class="rm-sx-faq-item"><summary>Kya Cash on Delivery aur Open Parcel check allowed hai?</summary><p>Ji haan, 100%! Koi advance payment nahi chahiye. Aap rider ke samne parcel khol kar bottle check kar sakte hain aur phir cash ada karein.</p></details>
+            <details class="rm-sx-faq-item"><summary>Is oil mein kaun se ingredients shamil hain?</summary><p>Yeh 15 mukhtalif qudrati oils aur 20+ taaqatwar jari botiyon &mdash; jin mein Amla, Reetha, Shikakai, Kalonji, Methi Dana (Fenugreek), Kari Patta (Curry Leaves) aur Aloe Vera shamil hain &mdash; ko halki aanch par aahista paka kar tayar kiya jata hai.</p></details>
+            <details class="rm-sx-faq-item"><summary>Kya is mein koi chemical ya side effect hai?</summary><p>Bilkul nahi. Amber's Roots 100% qudrati aur khalis hai &mdash; koi chemical nahi, koi side effect nahi, aur har qism ke baalon ke liye bilkul mehfooz hai.</p></details>
+            <details class="rm-sx-faq-item"><summary>Isay istemaal karne ka sahi tareeqa kya hai?</summary><p>5 se 10 ml oil hatheliyon mein halka garam karke 5 se 10 minute tak narmi se jaron mein massage karein. 2 se 3 ghante ya poori raat laga rehne dein aur mild shampoo se dho lein. Hafte mein 3 baar istemaal karein.</p></details>
+        </div>
+    </div>
+</section>
+@endif
+
 <!-- Main Catalog Section -->
-<section class="rm-catalog-main">
+<section class="rm-catalog-main {{ count($products ?? []) <= 1 ? 'is-single' : '' }}">
     <div class="rm-catalog-container">
         
         <!-- Interactive Controls Bar: Filter Pills + Search + Sort -->
@@ -155,9 +327,15 @@
                     <!-- Top Image Stage (Clickable to /product/{slug}) -->
                     <a href="{{ url('/product/' . $prod['slug']) }}" class="rm-card-stage" aria-label="View {{ $prod['title'] }} details">
                         <!-- Discount Badge -->
-                        <span class="rm-stage-badge-discount">
-                            {{ $prod['discount'] }}
-                        </span>
+                        @php
+                            $gridProdModel = $activeProducts->firstWhere('slug', $prod['slug'] ?? '');
+                            $gridHasDiscount = $gridProdModel && $gridProdModel->hasActiveDiscount();
+                        @endphp
+                        @if($gridHasDiscount && !empty($prod['discount']))
+                            <span class="rm-stage-badge-discount">
+                                {{ $gridProdModel->discount_percent ? $gridProdModel->discount_percent . '% OFF' : $prod['discount'] }}
+                            </span>
+                        @endif
 
                         <!-- Status Badge (e.g. BEST SELLER) -->
                         @if(isset($prod['badge']))
@@ -230,12 +408,16 @@
                         <!-- Price & Savings Row -->
                         <div class="rm-card-price-row">
                             <div class="rm-price-group">
-                                <span class="rm-current-price">Rs. {{ number_format($prod['price']) }}</span>
-                                <span class="rm-original-price">Rs. {{ number_format($prod['original_price']) }}</span>
+                                <span class="rm-current-price">Rs. {{ number_format($gridProdModel ? $gridProdModel->effective_price : $prod['price']) }}</span>
+                                @if($gridHasDiscount && !empty($prod['original_price']) && $prod['original_price'] > ($gridProdModel ? $gridProdModel->effective_price : $prod['price']))
+                                    <span class="rm-original-price">Rs. {{ number_format($prod['original_price']) }}</span>
+                                @endif
                             </div>
-                            <span class="rm-savings-pill">
-                                Save Rs. {{ number_format($prod['original_price'] - $prod['price']) }}
-                            </span>
+                            @if($gridHasDiscount && !empty($prod['original_price']) && $prod['original_price'] > ($gridProdModel ? $gridProdModel->effective_price : $prod['price']))
+                                <span class="rm-savings-pill">
+                                    Save Rs. {{ number_format($prod['original_price'] - ($gridProdModel ? $gridProdModel->effective_price : $prod['price'])) }}
+                                </span>
+                            @endif
                         </div>
 
                         <!-- Action Buttons -->
@@ -273,7 +455,8 @@
             </button>
         </div>
 
-        <!-- WhatsApp Consultation Strip -->
+        <!-- Consultation Strip (Dynamic) -->
+        @if(!empty($whatsappNumber))
         <div class="rm-catalog-consultation">
             <div class="rm-consultation-left">
                 <div class="rm-consultation-icon">
@@ -284,11 +467,12 @@
                     <p class="rm-consultation-desc">Talk directly with our Ayurvedic formulation specialist on WhatsApp for free guidance on hair thinning, dandruff, or damage.</p>
                 </div>
             </div>
-            <a href="https://wa.me/923272222180?text={{ urlencode("Hello Amber's Roots! I would like free consultation to choose the best hair care formulation for my hair.") }}" target="_blank" class="rm-consultation-btn">
+            <a href="https://wa.me/{{ $whatsappNumber }}?text={{ urlencode("Hello Ambers Roots! I would like free consultation to choose the best hair care formulation for my hair.") }}" target="_blank" class="rm-consultation-btn">
                 <i class="fa-brands fa-whatsapp"></i>
                 <span>Chat with Specialist</span>
             </a>
         </div>
+        @endif
 
     </div>
 </section>
@@ -296,7 +480,7 @@
 @push('styles')
 <style>
 /* ==========================================================================
-   AMBER'S ROOTS - LUXURY PRODUCTS CATALOG STYLES
+   AMBERS ROOTS - LUXURY PRODUCTS CATALOG STYLES
    ========================================================================== */
 
 /* Catalog Hero Banner */
@@ -1245,6 +1429,1259 @@
         flex: 0 0 310px !important;
     }
 }
+
+/* ==========================================================================
+   NEW: SHARED CINEMATIC EFFECTS (rays, floating herbs, ticker, reveal)
+   ========================================================================== */
+.rm-pg-rays {
+    position: absolute;
+    inset: -60%;
+    z-index: 0;
+    pointer-events: none;
+    background: conic-gradient(from 0deg at 50% 50%,
+        transparent 0%, rgba(223, 177, 91, 0.12) 3%, transparent 7%,
+        transparent 25%, rgba(223, 177, 91, 0.09) 28%, transparent 33%,
+        transparent 55%, rgba(223, 177, 91, 0.11) 58%, transparent 63%,
+        transparent 80%, rgba(223, 177, 91, 0.08) 83%, transparent 88%);
+    animation: rmPgRays 50s linear infinite;
+}
+
+@keyframes rmPgRays {
+    to { transform: rotate(360deg); }
+}
+
+.rm-pg-fx {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.rm-pg-leaf {
+    position: absolute;
+    top: 100%;
+    color: rgba(120, 210, 150, 0.2);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: rmPgLeaf var(--rm-dur, 22s) linear var(--rm-delay, 0s) infinite;
+}
+
+.rm-pg-leaf.is-gold {
+    color: rgba(246, 210, 122, 0.32);
+}
+
+.rm-pg-dot {
+    position: absolute;
+    top: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(246, 210, 122, 0.95) 0%, rgba(201, 147, 27, 0.4) 55%, transparent 100%);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: rmPgDust var(--rm-dur, 16s) ease-in-out var(--rm-delay, 0s) infinite;
+}
+
+@keyframes rmPgLeaf {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translate3d(var(--rm-drift, 40px), -520px, 0) rotate(var(--rm-spin, 120deg)); opacity: 0; }
+}
+
+@keyframes rmPgDust {
+    0%   { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+    15%  { opacity: 0.9; }
+    85%  { opacity: 0.8; }
+    100% { transform: translate3d(var(--rm-drift, 20px), -500px, 0) scale(0.7); opacity: 0; }
+}
+
+@keyframes rmPgShimmer {
+    0%   { background-position: 220% 0; }
+    100% { background-position: -220% 0; }
+}
+
+@keyframes rmPgRise {
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rmPgCta {
+    0%, 100% { box-shadow: 0 6px 20px rgba(201, 147, 27, 0.35); }
+    50%      { box-shadow: 0 6px 34px rgba(223, 177, 91, 0.75); }
+}
+
+/* Scroll reveal: hidden state is added by JS, so content shows without JS.
+   Uses an animation (not a transition) so hover effects on the same element keep working. */
+.rm-pg-pre {
+    opacity: 0;
+}
+
+.rm-pg-in {
+    animation: rmPgRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Benefits ticker strip */
+.rm-pg-ticker {
+    background: linear-gradient(90deg, #072610 0%, #0a3818 50%, #072610 100%);
+    border-top: 1px solid rgba(223, 177, 91, 0.35);
+    border-bottom: 1px solid rgba(223, 177, 91, 0.35);
+    overflow: hidden;
+    padding: 12px 0;
+}
+
+.rm-pg-ticker-track {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    width: max-content;
+    animation: rmPgTicker 38s linear infinite;
+}
+
+.rm-pg-ticker:hover .rm-pg-ticker-track {
+    animation-play-state: paused;
+}
+
+.rm-pg-ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+}
+
+.rm-pg-ticker-item i {
+    color: #f6d27a;
+}
+
+.rm-pg-ticker-sep {
+    color: rgba(223, 177, 91, 0.7);
+    font-size: 0.8rem;
+}
+
+@keyframes rmPgTicker {
+    to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rm-pg-rays,
+    .rm-pg-leaf,
+    .rm-pg-dot,
+    .rm-pg-ticker-track,
+    .rm-pg-in {
+        animation: none !important;
+    }
+    .rm-pg-leaf,
+    .rm-pg-dot {
+        display: none;
+    }
+    .rm-pg-pre {
+        opacity: 1;
+    }
+}
+
+/* ==========================================================================
+   NEW: CINEMATIC CATALOG HERO + CARD POLISH
+   ========================================================================== */
+.rm-catalog-hero {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(201, 147, 27, 0.28) 0%, transparent 60%),
+        linear-gradient(135deg, #041a0b 0%, #0a3818 52%, #06220e 100%) !important;
+    border-bottom: 2px solid var(--rm-gold-border) !important;
+    isolation: isolate;
+}
+
+.rm-catalog-hero::before {
+    z-index: 0;
+}
+
+.rm-catalog-hero .rm-catalog-breadcrumb,
+.rm-catalog-hero .rm-catalog-breadcrumb a {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.rm-catalog-hero .rm-breadcrumb-active {
+    color: #f6d27a !important;
+}
+
+.rm-catalog-hero .rm-breadcrumb-sep {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.rm-catalog-hero .rm-catalog-badge {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(223, 177, 91, 0.5) !important;
+    color: #ffffff !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.rm-catalog-hero .rm-catalog-badge i,
+.rm-catalog-hero .rm-catalog-badge span {
+    color: #f6d27a !important;
+}
+
+.rm-catalog-hero .rm-catalog-badge span {
+    color: #ffffff !important;
+}
+
+.rm-catalog-hero .rm-catalog-title {
+    background: linear-gradient(100deg, #ffffff 0%, #fff3c4 30%, #f6d27a 50%, #fff3c4 70%, #ffffff 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent !important;
+    animation: rmPgShimmer 6s linear infinite;
+}
+
+.rm-catalog-hero .rm-catalog-subtitle {
+    color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.rm-catalog-hero .rm-catalog-pillars {
+    border-top-color: rgba(223, 177, 91, 0.4) !important;
+}
+
+.rm-catalog-hero .rm-pillar-item {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(223, 177, 91, 0.5) !important;
+    color: #ffffff !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.rm-catalog-hero .rm-pillar-item i {
+    color: #f6d27a !important;
+}
+
+.rm-catalog-hero .rm-catalog-hero-inner > * {
+    animation: rmPgRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.rm-catalog-hero .rm-catalog-hero-inner > *:nth-child(1) { animation-delay: 0.05s; }
+.rm-catalog-hero .rm-catalog-hero-inner > *:nth-child(2) { animation-delay: 0.15s; }
+.rm-catalog-hero .rm-catalog-hero-inner > *:nth-child(3) { animation-delay: 0.28s; }
+.rm-catalog-hero .rm-catalog-hero-inner > *:nth-child(4) { animation-delay: 0.42s; }
+.rm-catalog-hero .rm-catalog-hero-inner > *:nth-child(5) { animation-delay: 0.56s; }
+
+.rm-catalog-hero .rm-pillar-item {
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.rm-catalog-hero .rm-pillar-item:hover {
+    transform: translateY(-3px);
+    border-color: #f6d27a !important;
+}
+
+/* Product cards: halo pulse, floating product image, shine sweep */
+.rm-stage-icon-halo {
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    border: 2px solid rgba(201, 147, 27, 0.5);
+    pointer-events: none;
+    z-index: 1;
+    animation: rmPgHalo 3s ease-out infinite;
+}
+
+@keyframes rmPgHalo {
+    0%   { transform: scale(0.92); opacity: 0.9; }
+    100% { transform: scale(1.3); opacity: 0; }
+}
+
+.rm-stage-icon-wrap img {
+    animation: rmPgFloat 4.5s ease-in-out infinite;
+}
+
+@keyframes rmPgFloat {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -7px; }
+}
+
+.rm-card-stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%);
+    transform: translateX(-130%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.rm-catalog-card:hover .rm-card-stage::after {
+    transform: translateX(130%);
+    transition: transform 0.9s ease;
+}
+
+.rm-catalog-card .rm-card-btn-add {
+    position: relative;
+    overflow: hidden;
+}
+
+.rm-catalog-card:hover {
+    box-shadow: 0 24px 50px rgba(201, 147, 27, 0.28);
+}
+
+/* Consultation banner polish */
+.rm-catalog-consultation {
+    position: relative;
+    overflow: hidden;
+}
+
+.rm-catalog-consultation::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    right: -10%;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(201, 147, 27, 0.22) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.rm-consultation-left,
+.rm-consultation-btn {
+    position: relative;
+    z-index: 1;
+}
+
+.rm-consultation-icon {
+    position: relative;
+}
+
+.rm-consultation-icon::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 2px solid rgba(37, 211, 102, 0.6);
+    animation: rmPgHalo 2.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rm-catalog-hero .rm-catalog-title,
+    .rm-catalog-hero .rm-catalog-hero-inner > *,
+    .rm-stage-icon-halo,
+    .rm-stage-icon-wrap img,
+    .rm-consultation-icon::after {
+        animation: none !important;
+    }
+}
+
+/* ==========================================================================
+   NEW: SHARED SECTION STYLES (why cards, how-to steps, stats, herbs, FAQ, CTA)
+   ========================================================================== */
+.rm-sx-sec {
+    position: relative;
+    padding: clamp(50px, 7vw, 90px) 20px;
+}
+
+.rm-sx-sec.is-cream { background: #faf8f5; }
+.rm-sx-sec.is-white { background: #ffffff; border-top: 1px solid var(--rm-border); }
+
+.rm-sx-sec.is-dark {
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(201, 147, 27, 0.22) 0%, transparent 60%),
+        linear-gradient(135deg, #041a0b 0%, #0a3818 52%, #06220e 100%);
+}
+
+.rm-sx-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.rm-sx-head {
+    text-align: center;
+    margin-bottom: 46px;
+}
+
+.rm-sx-eyebrow {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--rm-gold-dark, #9e7a33);
+}
+
+.rm-sx-h2 {
+    font-family: var(--rm-font-display, Georgia, serif);
+    font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--rm-dark, #121316);
+    margin: 8px 0 0;
+}
+
+.is-dark .rm-sx-eyebrow { color: #f6d27a; }
+.is-dark .rm-sx-h2 { color: #ffffff; }
+
+.rm-sx-sub {
+    max-width: 600px;
+    margin: 12px auto 0;
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.is-dark .rm-sx-sub { color: rgba(255, 255, 255, 0.78); }
+
+/* Feature cards */
+.rm-sx-grid4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.rm-sx-card {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1.5px solid #ebd9b8;
+    border-radius: 20px;
+    padding: 30px 24px 26px;
+    text-align: center;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+.rm-sx-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #c9931b, #f6d27a);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s ease;
+}
+
+.rm-sx-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--rm-gold-primary, #c9931b);
+    box-shadow: 0 22px 46px rgba(201, 147, 27, 0.2);
+}
+
+.rm-sx-card:hover::before { transform: scaleX(1); }
+
+.rm-sx-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--rm-gold-dark, #9e7a33);
+    background: var(--rm-gold-subtle, #faf3e0);
+    border: 2px solid var(--rm-gold-primary, #c9931b);
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.rm-sx-card:hover .rm-sx-icon {
+    background: var(--rm-gold-gradient, linear-gradient(135deg, #dfb15b 0%, #c9931b 100%));
+    color: #121316;
+    transform: scale(1.08) rotate(-4deg);
+}
+
+.rm-sx-card h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--rm-dark, #121316);
+    margin: 0 0 8px;
+}
+
+.rm-sx-card p {
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #64748b;
+    margin: 0;
+}
+
+/* How-to steps */
+.rm-sx-steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.rm-sx-steps::before {
+    content: '';
+    position: absolute;
+    top: 33px;
+    left: 12%;
+    right: 12%;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, rgba(201, 147, 27, 0.55) 0 10px, transparent 10px 20px);
+}
+
+.rm-sx-step {
+    position: relative;
+    text-align: center;
+    padding: 0 8px;
+}
+
+.rm-sx-step-num {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0a3818 0%, #06220e 100%);
+    border: 3px solid var(--rm-gold-primary, #c9931b);
+    color: #f6d27a;
+    font-family: var(--rm-font-display, Georgia, serif);
+    font-size: 1.5rem;
+    font-weight: 800;
+    box-shadow: 0 10px 26px rgba(6, 34, 14, 0.25);
+}
+
+.rm-sx-step-num::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid rgba(201, 147, 27, 0.55);
+    animation: rmSxPulse 2.8s ease-out infinite;
+}
+
+@keyframes rmSxPulse {
+    0%   { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+.rm-sx-step h4 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--rm-dark, #121316);
+    margin: 0 0 6px;
+}
+
+.rm-sx-step p {
+    font-size: 0.84rem;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Stats band */
+.rm-sx-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    text-align: center;
+}
+
+.rm-sx-stat {
+    padding: 8px 10px;
+    border-right: 1px solid rgba(223, 177, 91, 0.25);
+}
+
+.rm-sx-stat:last-child { border-right: none; }
+
+.rm-sx-stat-num {
+    font-family: var(--rm-font-display, Georgia, serif);
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(100deg, #c9931b 0%, #f6d27a 40%, #fff3c4 50%, #f6d27a 60%, #c9931b 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rmPgShimmer 6s linear infinite;
+}
+
+.rm-sx-stat-label {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Herb chips */
+.rm-sx-herbs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.rm-sx-herb {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 1.5px solid #ebd9b8;
+    color: var(--rm-dark, #121316);
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+    animation: rmSxBob 4.4s ease-in-out var(--d, 0s) infinite;
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.rm-sx-herb:hover {
+    border-color: var(--rm-gold-primary, #c9931b);
+    background: var(--rm-gold-subtle, #faf3e0);
+}
+
+.rm-sx-herb i { color: #15803d; }
+
+@keyframes rmSxBob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+/* FAQ accordion */
+.rm-sx-faq {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.rm-sx-faq-item {
+    background: #faf8f5;
+    border: 1px solid var(--rm-border, #e6dfd3);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rm-sx-faq-item:hover,
+.rm-sx-faq-item[open] {
+    border-color: var(--rm-gold-primary, #c9931b);
+    box-shadow: 0 10px 26px rgba(201, 147, 27, 0.14);
+}
+
+.rm-sx-faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 54px 18px 22px;
+    position: relative;
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--rm-dark, #121316);
+}
+
+.rm-sx-faq-item summary::-webkit-details-marker { display: none; }
+
+.rm-sx-faq-item summary::after {
+    content: '+';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--rm-gold-subtle, #faf3e0);
+    color: var(--rm-gold-dark, #9e7a33);
+    font-size: 1.2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rm-sx-faq-item[open] summary::after {
+    content: '\2212';
+    background: var(--rm-gold-gradient, linear-gradient(135deg, #dfb15b 0%, #c9931b 100%));
+    color: #121316;
+}
+
+.rm-sx-faq-item p {
+    margin: 0;
+    padding: 0 22px 20px;
+    color: #64748b;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    animation: rmSxFaq 0.4s ease;
+}
+
+@keyframes rmSxFaq {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Final CTA */
+.rm-sx-cta-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.rm-sx-cta-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #f6d27a;
+    background: rgba(201, 147, 27, 0.15);
+    border: 1px solid rgba(201, 147, 27, 0.4);
+    padding: 5px 16px;
+    border-radius: 9999px;
+    margin-bottom: 16px;
+}
+
+.rm-sx-cta h2 {
+    font-family: var(--rm-font-display, Georgia, serif);
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 14px;
+    background: linear-gradient(100deg, #ffffff 0%, #fff3c4 35%, #f6d27a 50%, #fff3c4 65%, #ffffff 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rmPgShimmer 6s linear infinite;
+}
+
+.rm-sx-cta p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 0 0 28px;
+}
+
+.rm-sx-cta-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+.rm-sx-btn-gold,
+.rm-sx-btn-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 30px;
+    border-radius: 9999px;
+    font-weight: 800;
+    font-size: 0.96rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.rm-sx-btn-gold {
+    background: var(--rm-gold-gradient, linear-gradient(135deg, #dfb15b 0%, #c9931b 100%));
+    color: #121316;
+    animation: rmPgCta 2.8s ease-in-out infinite;
+}
+
+.rm-sx-btn-wa {
+    background: #25d366;
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+.rm-sx-btn-gold:hover,
+.rm-sx-btn-wa:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+.rm-sx-btn-wa i { font-size: 1.25rem; }
+
+@media (max-width: 900px) {
+    .rm-sx-steps { grid-template-columns: repeat(2, 1fr); row-gap: 34px; }
+    .rm-sx-steps::before { display: none; }
+    .rm-sx-stats { grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
+    .rm-sx-stat:nth-child(2) { border-right: none; }
+}
+
+@media (max-width: 480px) {
+    .rm-sx-steps { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rm-sx-step-num::after,
+    .rm-sx-stat-num,
+    .rm-sx-herb,
+    .rm-sx-faq-item p,
+    .rm-sx-cta h2,
+    .rm-sx-btn-gold {
+        animation: none !important;
+    }
+}
+
+/* ==========================================================================
+   NEW: SINGLE-PRODUCT SPOTLIGHT
+   ========================================================================== */
+.rm-catalog-main.is-single .rm-catalog-toolbar,
+.rm-catalog-main.is-single .rm-catalog-status,
+.rm-catalog-main.is-single .rm-catalog-grid,
+.rm-catalog-main.is-single .rm-catalog-empty {
+    display: none !important;
+}
+
+.rm-catalog-main.is-single {
+    min-height: 0;
+    padding-top: clamp(30px, 4vw, 50px);
+}
+
+.rm-catalog-main.is-single .rm-catalog-consultation {
+    margin-top: 0;
+}
+
+.rm-spot {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: clamp(50px, 7vw, 90px) 20px;
+    background:
+        radial-gradient(ellipse at 28% 50%, rgba(201, 147, 27, 0.24) 0%, transparent 55%),
+        linear-gradient(135deg, #041a0b 0%, #0a3818 52%, #06220e 100%);
+}
+
+.rm-spot-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: clamp(30px, 5vw, 70px);
+    align-items: center;
+}
+
+.rm-spot-visual {
+    display: flex;
+    justify-content: center;
+}
+
+.rm-spot-stage {
+    position: relative;
+    width: min(100%, 470px);
+    aspect-ratio: 1 / 1;
+    border-radius: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 50%, rgba(223, 177, 91, 0.18) 0%, rgba(255, 255, 255, 0.04) 62%, rgba(255, 255, 255, 0.02) 100%);
+    border: 1.5px solid rgba(223, 177, 91, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45), inset 0 0 40px rgba(223, 177, 91, 0.08);
+    transform: perspective(1100px) rotateX(var(--rm-rx, 0deg)) rotateY(var(--rm-ry, 0deg));
+    transition: transform 0.18s ease-out;
+}
+
+.rm-spot-stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 32px;
+    background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.2) 50%, transparent 62%);
+    transform: translateX(-130%);
+    animation: rmSpotShine 7s ease-in-out 1.5s infinite;
+    pointer-events: none;
+    z-index: 5;
+    clip-path: inset(0 round 32px);
+}
+
+@keyframes rmSpotShine {
+    0%, 55% { transform: translateX(-130%); }
+    100%    { transform: translateX(130%); }
+}
+
+.rm-spot-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 80%;
+    aspect-ratio: 1 / 1;
+    margin-left: -40%;
+    margin-top: -40%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(223, 177, 91, 0.55) 0%, rgba(201, 147, 27, 0.2) 45%, transparent 72%);
+    filter: blur(6px);
+    animation: rmSpotBreathe 4.8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes rmSpotBreathe {
+    0%, 100% { transform: scale(0.92); opacity: 0.65; }
+    50%      { transform: scale(1.08); opacity: 1; }
+}
+
+.rm-spot-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 72%;
+    aspect-ratio: 1 / 1;
+    margin-left: -36%;
+    margin-top: -36%;
+    border-radius: 50%;
+    pointer-events: none;
+    background: conic-gradient(from 0deg, transparent 0deg, rgba(223, 177, 91, 0.9) 70deg, transparent 140deg, transparent 200deg, rgba(223, 177, 91, 0.55) 260deg, transparent 330deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    animation: rmSpotSpin 9s linear infinite;
+}
+
+@keyframes rmSpotSpin {
+    to { transform: rotate(360deg); }
+}
+
+.rm-spot-orbit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 92%;
+    aspect-ratio: 1 / 1;
+    margin-left: -46%;
+    margin-top: -46%;
+    z-index: 3;
+    pointer-events: none;
+    animation: rmSpotSpin 38s linear infinite;
+}
+
+.rm-spot-arm {
+    position: absolute;
+    inset: 0;
+    transform: rotate(calc(var(--i) * var(--a)));
+}
+
+.rm-spot-chip {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: rgba(6, 34, 14, 0.8);
+    border: 1px solid rgba(223, 177, 91, 0.7);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transform: translate(-50%, -50%) rotate(calc(var(--i) * var(--a) * -1));
+    animation: rmSpotChip 38s linear infinite;
+}
+
+.rm-spot-chip i { color: #f6d27a; }
+
+@keyframes rmSpotChip {
+    from { transform: translate(-50%, -50%) rotate(calc(var(--i) * var(--a) * -1)); }
+    to   { transform: translate(-50%, -50%) rotate(calc(var(--i) * var(--a) * -1 - 360deg)); }
+}
+
+.rm-spot-discount,
+.rm-spot-bestseller {
+    position: absolute;
+    top: 18px;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.rm-spot-discount {
+    left: 18px;
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4);
+}
+
+.rm-spot-bestseller {
+    right: 18px;
+    background: var(--rm-gold-gradient, linear-gradient(135deg, #dfb15b 0%, #c9931b 100%));
+    color: #121316;
+    box-shadow: 0 6px 16px rgba(201, 147, 27, 0.35);
+}
+
+.rm-spot-imglink {
+    position: relative;
+    z-index: 4;
+    width: 62%;
+    height: 82%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rm-spot-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 28px rgba(223, 177, 91, 0.25));
+    animation: rmSpotFloat 5s ease-in-out infinite;
+}
+
+.rm-spot-icon {
+    font-size: 6rem;
+    color: #f6d27a;
+}
+
+@keyframes rmSpotFloat {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -10px; }
+}
+
+.rm-spot-info {
+    color: #ffffff;
+}
+
+.rm-spot-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #f6d27a;
+    background: rgba(201, 147, 27, 0.15);
+    border: 1px solid rgba(201, 147, 27, 0.4);
+    padding: 5px 16px;
+    border-radius: 9999px;
+    margin-bottom: 16px;
+}
+
+.rm-spot-title {
+    font-family: var(--rm-font-display, Georgia, serif);
+    font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 14px;
+}
+
+.rm-spot-title a {
+    text-decoration: none;
+    background: linear-gradient(100deg, #ffffff 0%, #fff3c4 35%, #f6d27a 50%, #fff3c4 65%, #ffffff 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rmPgShimmer 6s linear infinite;
+}
+
+.rm-spot-rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 16px;
+}
+
+.rm-spot-stars {
+    color: #eab308;
+    display: inline-flex;
+    gap: 3px;
+    font-size: 0.9rem;
+}
+
+.rm-spot-rating strong { color: #ffffff; }
+
+.rm-spot-vol {
+    margin-left: 4px;
+    padding: 3px 12px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(223, 177, 91, 0.4);
+    font-weight: 700;
+    font-size: 0.78rem;
+}
+
+.rm-spot-vol i { color: #f6d27a; margin-right: 4px; }
+
+.rm-spot-desc {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.82);
+    margin: 0 0 18px;
+}
+
+.rm-spot-points {
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.rm-spot-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.rm-spot-points i {
+    color: #4ade80;
+    margin-top: 3px;
+}
+
+.rm-spot-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(223, 177, 91, 0.4);
+}
+
+.rm-spot-price-now {
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    font-weight: 800;
+    color: #f6d27a;
+}
+
+.rm-spot-price-old {
+    font-size: 1.05rem;
+    text-decoration: line-through;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.rm-spot-price-save {
+    margin-left: auto;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.rm-spot-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.rm-spot-btn-cart,
+.rm-spot-btn-view,
+.rm-spot-btn-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 52px;
+    border-radius: 9999px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+}
+
+.rm-spot-btn-cart {
+    flex: 1 1 200px;
+    padding: 0 28px;
+    background: var(--rm-gold-gradient, linear-gradient(135deg, #dfb15b 0%, #c9931b 100%));
+    color: #121316;
+    animation: rmPgCta 2.8s ease-in-out infinite;
+}
+
+.rm-spot-btn-view {
+    flex: 0 1 auto;
+    padding: 0 26px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+}
+
+.rm-spot-btn-wa {
+    width: 52px;
+    background: #25d366;
+    color: #ffffff;
+    font-size: 1.5rem;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+.rm-spot-btn-cart:hover,
+.rm-spot-btn-view:hover,
+.rm-spot-btn-wa:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.07);
+}
+
+@media (max-width: 900px) {
+    .rm-spot-inner {
+        grid-template-columns: 1fr;
+    }
+    .rm-spot-info {
+        text-align: center;
+    }
+    .rm-spot-rating,
+    .rm-spot-btns {
+        justify-content: center;
+    }
+    .rm-spot-points {
+        justify-items: start;
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .rm-spot-price-save {
+        margin-left: 0;
+    }
+    .rm-spot-price {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .rm-spot-chip {
+        font-size: 0.62rem;
+        padding: 4px 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rm-spot-stage::after,
+    .rm-spot-glow,
+    .rm-spot-ring,
+    .rm-spot-orbit,
+    .rm-spot-chip,
+    .rm-spot-img,
+    .rm-spot-title a,
+    .rm-spot-btn-cart {
+        animation: none !important;
+    }
+}
 </style>
 @endpush
 
@@ -1377,5 +2814,171 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // NEW: floating herbs + golden dust in the hero (skipped for reduced motion)
+    (function () {
+        var host = document.getElementById('rmCatalogFx');
+        if (!host || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+        var small = window.innerWidth < 768;
+        var rand = function (min, max) { return Math.random() * (max - min) + min; };
+        var icons = ['fa-leaf', 'fa-seedling', 'fa-leaf'];
+        var frag = document.createDocumentFragment();
+        var i, el;
+        for (i = 0; i < (small ? 7 : 12); i++) {
+            el = document.createElement('i');
+            el.className = 'fa-solid ' + icons[i % icons.length] + ' rm-pg-leaf' + (i % 4 === 0 ? ' is-gold' : '');
+            el.style.left = rand(2, 96).toFixed(1) + '%';
+            el.style.fontSize = rand(16, 38).toFixed(0) + 'px';
+            el.style.setProperty('--rm-dur', rand(14, 26).toFixed(1) + 's');
+            el.style.setProperty('--rm-delay', (-rand(0, 24)).toFixed(1) + 's');
+            el.style.setProperty('--rm-drift', rand(-70, 70).toFixed(0) + 'px');
+            el.style.setProperty('--rm-spin', rand(-200, 200).toFixed(0) + 'deg');
+            frag.appendChild(el);
+        }
+        for (i = 0; i < (small ? 11 : 20); i++) {
+            el = document.createElement('span');
+            var size = rand(3, 7);
+            el.className = 'rm-pg-dot';
+            el.style.left = rand(1, 99).toFixed(1) + '%';
+            el.style.width = size.toFixed(1) + 'px';
+            el.style.height = size.toFixed(1) + 'px';
+            el.style.setProperty('--rm-dur', rand(10, 20).toFixed(1) + 's');
+            el.style.setProperty('--rm-delay', (-rand(0, 20)).toFixed(1) + 's');
+            el.style.setProperty('--rm-drift', rand(-40, 40).toFixed(0) + 'px');
+            frag.appendChild(el);
+        }
+        host.appendChild(frag);
+    })();
+
+    // NEW: scroll reveal (animation-based, so hover effects keep working)
+    (function () {
+        var targets = document.querySelectorAll('.rm-catalog-toolbar, .rm-catalog-card, .rm-catalog-consultation');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!targets.length || reduce || !('IntersectionObserver' in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('rm-pg-pre');
+                    entry.target.classList.add('rm-pg-in');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        targets.forEach(function (el, i) {
+            el.classList.add('rm-pg-pre');
+            el.style.animationDelay = ((i % 3) * 110) + 'ms';
+            io.observe(el);
+        });
+    })();
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // NEW: floating herbs + golden dust in the hero (skipped for reduced motion)
+    (function () {
+        var host = document.getElementById('rmSpotFx');
+        if (!host || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+        var small = window.innerWidth < 768;
+        var rand = function (min, max) { return Math.random() * (max - min) + min; };
+        var icons = ['fa-leaf', 'fa-seedling', 'fa-leaf'];
+        var frag = document.createDocumentFragment();
+        var i, el;
+        for (i = 0; i < (small ? 7 : 11); i++) {
+            el = document.createElement('i');
+            el.className = 'fa-solid ' + icons[i % icons.length] + ' rm-pg-leaf' + (i % 4 === 0 ? ' is-gold' : '');
+            el.style.left = rand(2, 96).toFixed(1) + '%';
+            el.style.fontSize = rand(16, 38).toFixed(0) + 'px';
+            el.style.setProperty('--rm-dur', rand(14, 26).toFixed(1) + 's');
+            el.style.setProperty('--rm-delay', (-rand(0, 24)).toFixed(1) + 's');
+            el.style.setProperty('--rm-drift', rand(-70, 70).toFixed(0) + 'px');
+            el.style.setProperty('--rm-spin', rand(-200, 200).toFixed(0) + 'deg');
+            frag.appendChild(el);
+        }
+        for (i = 0; i < (small ? 11 : 18); i++) {
+            el = document.createElement('span');
+            var size = rand(3, 7);
+            el.className = 'rm-pg-dot';
+            el.style.left = rand(1, 99).toFixed(1) + '%';
+            el.style.width = size.toFixed(1) + 'px';
+            el.style.height = size.toFixed(1) + 'px';
+            el.style.setProperty('--rm-dur', rand(10, 20).toFixed(1) + 's');
+            el.style.setProperty('--rm-delay', (-rand(0, 20)).toFixed(1) + 's');
+            el.style.setProperty('--rm-drift', rand(-40, 40).toFixed(0) + 'px');
+            frag.appendChild(el);
+        }
+        host.appendChild(frag);
+    })();
+
+    // NEW: scroll reveal (animation-based, so hover effects keep working)
+    (function () {
+        var targets = document.querySelectorAll('.rm-spot-info, .rm-sx-card, .rm-sx-step, .rm-sx-faq-item');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!targets.length || reduce || !('IntersectionObserver' in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('rm-pg-pre');
+                    entry.target.classList.add('rm-pg-in');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        targets.forEach(function (el, i) {
+            el.classList.add('rm-pg-pre');
+            el.style.animationDelay = ((i % 3) * 110) + 'ms';
+            io.observe(el);
+        });
+    })();
+
+    // NEW: 3D tilt of the spotlight stage that follows the pointer (desktop only)
+    (function () {
+        var stage = document.querySelector('.rm-spot-stage');
+        var host = document.querySelector('.rm-spot');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!stage || !host || reduce || !window.matchMedia('(hover: hover)').matches) return;
+        host.addEventListener('pointermove', function (e) {
+            var r = host.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width - 0.5;
+            var y = (e.clientY - r.top) / r.height - 0.5;
+            stage.style.setProperty('--rm-ry', (x * 10).toFixed(2) + 'deg');
+            stage.style.setProperty('--rm-rx', (-y * 8).toFixed(2) + 'deg');
+        });
+        host.addEventListener('pointerleave', function () {
+            stage.style.setProperty('--rm-ry', '0deg');
+            stage.style.setProperty('--rm-rx', '0deg');
+        });
+    })();
+});
+</script>
+@endpush
+
+@push('structured_data')
+@php
+    $collectionItems = [];
+    foreach (($activeProducts ?? collect()) as $idx => $pItem) {
+        $collectionItems[] = [
+            '@type' => 'ListItem',
+            'position' => $idx + 1,
+            'url' => url('/product/' . $pItem->slug),
+            'name' => $pItem->title,
+        ];
+    }
+    $collectionSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'CollectionPage',
+        'name' => "Organic Herbal Hair Oils in Pakistan – Amber's Roots Collection",
+        'url' => url('/products'),
+        'description' => "Shop Amber's Roots 100% Natural Herbal Hair Oil made with 15 oils & 20+ herbs (Amla, Reetha, Shikakai, Kalonji, Fenugreek, Curry Leaves, Aloe Vera). Free Cash on Delivery in Pakistan.",
+        'mainEntity' => [
+            '@type' => 'ItemList',
+            'itemListElement' => $collectionItems,
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($collectionSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 @endpush
 @endsection

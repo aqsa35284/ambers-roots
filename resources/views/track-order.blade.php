@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', "Track Your Order – Amber's Roots Official")
+@section('title', "Track Your Order – Ambers Roots Official")
 
 @section('content')
 <section style="background: linear-gradient(180deg, #faf8f3 0%, #ffffff 100%); padding: 50px 20px 80px; min-height: 70vh;">
@@ -15,7 +15,7 @@
                 Track Your Order
             </h1>
             <p style="color: #64748b; font-size: 0.95rem; max-width: 500px; margin: 0 auto;">
-                Apna Order Number (e.g. <strong>AR-261104-XXXX</strong>) ya apna Phone Number enter karein taake order ka status check kar sakein.
+                Enter your Order Number (e.g. <strong>AR-261104-XXXX</strong>) or Phone Number to view real-time tracking details.
             </p>
         </div>
 
@@ -138,7 +138,7 @@
 
                             <!-- WhatsApp Inquiry Button -->
                             <div style="margin-top: 16px; text-align: right;">
-                                <a href="https://wa.me/923272222180?text={{ rawurlencode("Hello Amber's Roots! I am inquiring about my order #{$order->order_number}.") }}" target="_blank" class="rm-btn-secondary" style="display: inline-flex; padding: 8px 18px; font-size: 0.82rem;">
+                                <a href="https://wa.me/923272222180?text={{ rawurlencode("Hello Ambers Roots! I am inquiring about my order #{$order->order_number}.") }}" target="_blank" class="rm-btn-secondary" style="display: inline-flex; padding: 8px 18px; font-size: 0.82rem;">
                                     <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
                                     <span>Ask on WhatsApp</span>
                                 </a>

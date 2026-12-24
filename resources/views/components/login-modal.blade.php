@@ -9,12 +9,12 @@
         <div class="rm-auth-header">
             <div style="text-align: center; margin-bottom: 12px;">
                 <img src="{{ asset('assets/Logos/logo-emblem-trimmed.png') }}" 
-                     alt="Amber's Roots Emblem" 
+                     alt="Ambers Roots Emblem" 
                      style="width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(201, 147, 27, 0.35));"
                      onerror="this.onerror=null; this.src='{{ asset('assets/Logos/Logos/Ambers Roots Herbal Hair Oil Emblem.png') }}';" />
             </div>
             <h3 class="rm-auth-title">Welcome Back</h3>
-            <p class="rm-auth-subtitle">Sign in to your Amber's Roots account</p>
+            <p class="rm-auth-subtitle">Sign in to your Ambers Roots account</p>
         </div>
 
         <div class="rm-auth-body">
@@ -22,7 +22,7 @@
                 @csrf
                 <div class="rm-form-group">
                     <label class="rm-form-label" for="loginEmail">Email Address</label>
-                    <input type="email" id="loginEmail" name="email" class="rm-form-input" placeholder="admin@rivaaj.com or staff@rivaaj.com" required>
+                    <input type="email" id="loginEmail" name="email" class="rm-form-input" placeholder="admin@ambersroots.com" required>
                 </div>
 
                 <div class="rm-form-group">

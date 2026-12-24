@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sign In &bull; Amber's Roots</title>
+    <title>Sign In &bull; Ambers Roots</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -232,7 +232,7 @@
     <div class="brand-header">
         <div style="margin-bottom: 16px;">
             <img src="{{ asset('assets/Logos/logo-light.png') }}" 
-                 alt="Amber's Roots" 
+                 alt="Ambers Roots" 
                  style="height: 58px; width: auto; max-width: 270px; object-fit: contain; filter: drop-shadow(0 4px 16px rgba(201, 147, 27, 0.4));"
                  onerror="this.onerror=null; this.src='{{ asset('assets/Logos/logo-trimmed.png') }}';" />
         </div>
@@ -282,7 +282,7 @@
     <div class="back-link">
         <a href="{{ route('home') }}">
             <i class="fa-solid fa-arrow-left"></i>
-            <span>Return to Amber's Roots Store Front</span>
+            <span>Return to Ambers Roots Store Front</span>
         </a>
     </div>
 </div>

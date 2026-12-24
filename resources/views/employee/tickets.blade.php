@@ -89,7 +89,7 @@
                                 if (str_starts_with($cleanPhone, '0')) {
                                     $cleanPhone = '92' . substr($cleanPhone, 1);
                                 }
-                                $waText = "Hello {$t->customer_name}! Thank you for contacting Amber's Roots regarding ticket #{$t->ticket_id}. How may we assist you today?";
+                                $waText = "Hello {$t->customer_name}! Thank you for contacting Ambers Roots regarding ticket #{$t->ticket_id}. How may we assist you today?";
                             @endphp
                             <div style="display: inline-flex; gap: 6px; align-items: center;">
                                 @if(!empty($cleanPhone))

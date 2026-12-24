@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 class ReviewSeeder extends Seeder
 {
     /**
-     * Seed genuine verified customer feedback for Amber's Roots Herbal Hair Oil.
+     * Seed genuine verified customer feedback for Ambers Roots Herbal Hair Oil.
      */
     public function run(): void
     {
@@ -21,7 +21,7 @@ class ReviewSeeder extends Seeder
                 'customer_name' => 'Fatima Zahra (Lahore)',
                 'customer_phone' => '03001234567',
                 'rating' => 5,
-                'review_text' => 'MashaAllah bohot zabardast oil hai! 2 haftay mein hair fall bilkul ruk gaya aur baal soft aur silky ho gaye hain. 100% recommended!',
+                'review_text' => 'Truly an incredible herbal oil! Within 2 weeks my hair fall completely stopped, and my hair feels remarkably soft, silky, and nourished. 100% recommended!',
                 'status' => 'approved',
                 'created_at' => now()->subDays(1),
             ],
@@ -29,7 +29,7 @@ class ReviewSeeder extends Seeder
                 'customer_name' => 'Muhammad Bilal (Karachi)',
                 'customer_phone' => '03211234567',
                 'rating' => 5,
-                'review_text' => 'Bohot achi fragrance hai aur non-sticky formula hai. Dandruff 1 week mein khatam ho gayi. Fast delivery COD pe parcel mila.',
+                'review_text' => 'Very pleasant botanical aroma with a lightweight, non-sticky formula. My persistent dandruff cleared up within one week. Fast doorstep Cash on Delivery delivery.',
                 'status' => 'approved',
                 'created_at' => now()->subDays(2),
             ],
@@ -37,7 +37,7 @@ class ReviewSeeder extends Seeder
                 'customer_name' => 'Zainab Tariq (Islamabad)',
                 'customer_phone' => '03331234567',
                 'rating' => 5,
-                'review_text' => 'Severe hair fall bohot arsay se chal raha tha. Amber\'s Roots regular 3 haftay use kiya, comb mein baal aana 90% khatam ho chuke hain! Hairline par baby hair growth bhi start ho gayi hai.',
+                'review_text' => 'I had been struggling with severe hair fall for months. After using Ambers Roots regularly for 3 weeks, hair loss in my comb decreased by 90%! Baby hair growth is already visible along my hairline.',
                 'status' => 'approved',
                 'created_at' => now()->subDays(3),
             ],
@@ -45,7 +45,7 @@ class ReviewSeeder extends Seeder
                 'customer_name' => 'Dr. Hina Malik (Faisalabad)',
                 'customer_phone' => '03219876543',
                 'rating' => 5,
-                'review_text' => 'Being a doctor, mein herbal claims par asaani se yaqeen nahi karti. But this oil is 100% authentic pure botanical blend. Scalp itching aur chronic dandruff bilkul theek ho gaya hai.',
+                'review_text' => 'Being a doctor, I rarely trust commercial herbal claims. But this oil is a genuine, 100% authentic botanical formulation. Chronic scalp itching and dryness are completely gone.',
                 'status' => 'approved',
                 'created_at' => now()->subDays(5),
             ],
@@ -53,7 +53,7 @@ class ReviewSeeder extends Seeder
                 'customer_name' => 'Hamza Abbasi (Rawalpindi)',
                 'customer_phone' => '03335551234',
                 'rating' => 5,
-                'review_text' => 'Crown area par thinning start ho chuki thi. 1 month se use kar raha hoon rozana raat ko massage ke saath. Density noticeably improve hui hai. COD delivery fast thi aur open parcel check karne diya.',
+                'review_text' => 'Hair thinning was starting around my crown. I have been using this for a month with a nightly scalp massage. Density has noticeably improved. Fast delivery and open parcel check was allowed.',
                 'status' => 'approved',
                 'created_at' => now()->subDays(7),
             ],
@@ -61,7 +61,7 @@ class ReviewSeeder extends Seeder
                 'customer_name' => 'Ayesha Siddiqui (Karachi Cantt)',
                 'customer_phone' => '03123456789',
                 'rating' => 5,
-                'review_text' => 'Karachi ke kharay paani ki wajah se baal bohot dry aur brittle ho chuke thay. Amber\'s Roots ne baalon mein natural shine wapas la di. Ab split ends bilkul khatam ho gaye hain.',
+                'review_text' => 'Due to hard tap water, my hair had become very dry, dull, and brittle. Ambers Roots brought back rich natural shine and bounce. Split ends are completely gone.',
                 'status' => 'approved',
                 'created_at' => now()->subDays(9),
             ],
@@ -69,7 +69,7 @@ class ReviewSeeder extends Seeder
                 'customer_name' => 'Sardar Usman Khan (Peshawar)',
                 'customer_phone' => '03456789012',
                 'rating' => 5,
-                'review_text' => 'Bohot pyari herbal khushboo hai. Dil khush ho gaya parcel dekh kar, luxury glass bottle packaging thi. Scalp aur hair roots dono ke liye kamaal ka result mila hai.',
+                'review_text' => 'Exquisite, soothing herbal scent. I was thoroughly impressed upon unboxing the luxury glass bottle packaging. Outstanding results for strengthening roots and scalp health.',
                 'status' => 'approved',
                 'created_at' => now()->subDays(12),
             ],
@@ -77,7 +77,7 @@ class ReviewSeeder extends Seeder
                 'customer_name' => 'Maryam Rafiq (Multan)',
                 'customer_phone' => '03017654321',
                 'rating' => 5,
-                'review_text' => 'Mera second order hai yeh! Pehli bottle khatam hote hi hair volume mein clear farq dekha. Meri ammi aur behan bhi ab yahi oil use kar rahi hain. Amber\'s Roots WhatsApp team bhi bohot helpful hai.',
+                'review_text' => 'This is my second bottle! As soon as the first bottle finished, I noticed a clear increase in hair volume and thickness. My mother and sister are using it now too. Ambers Roots customer support is top-notch.',
                 'status' => 'approved',
                 'created_at' => now()->subDays(15),
             ],
@@ -85,7 +85,7 @@ class ReviewSeeder extends Seeder
                 'customer_name' => 'Engr. Noman Ali (Sialkot)',
                 'customer_phone' => '03224449876',
                 'rating' => 5,
-                'review_text' => 'Pure herbs ka ark mehsoos hota hai. Chemical-free authentic oil dhoond raha tha. Baalon ka girna 10 din ke andar stop ho gaya. Highly recommended!',
+                'review_text' => 'You can genuinely feel the purity of the rare herb extracts. I was looking for an authentic chemical-free solution. Hair shedding stopped within 10 days. Highly recommended!',
                 'status' => 'approved',
                 'created_at' => now()->subDays(18),
             ],
@@ -93,7 +93,7 @@ class ReviewSeeder extends Seeder
                 'customer_name' => 'Sana Bukhari (Lahore Gulberg)',
                 'customer_phone' => '03058881234',
                 'rating' => 5,
-                'review_text' => 'Honestly best hair decision! Wash ke waqt baal guchon mein girte thay, ab brush karne par mushkil se 2 ya 3 baal aate hain. Baal bohot soft aur bouncy ho gaye hain.',
+                'review_text' => 'Honestly my best hair care decision! During hair washes, hair used to fall in clumps; now barely 2 or 3 strands come out while brushing. Hair feels luxuriously soft and full of life.',
                 'status' => 'approved',
                 'created_at' => now()->subDays(22),
             ],

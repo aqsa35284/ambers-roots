@@ -1,5 +1,5 @@
 /**
- * Amber's Roots - Premium Luxury Custom Alerts, Modals & Toast System
+ * Ambers Roots - Premium Luxury Custom Alerts, Modals & Toast System
  * Fully replaces native browser alert() and confirm() dialogs.
  */
 
@@ -124,7 +124,7 @@
                 const cancelBtn = document.getElementById('amberAlertCancelBtn');
 
                 const type = options.type || 'info';
-                const title = options.title || (type === 'success' ? 'Success' : (type === 'error' ? 'Notice' : (type === 'warning' ? 'Attention' : "Amber's Roots")));
+                const title = options.title || (type === 'success' ? 'Success' : (type === 'error' ? 'Notice' : (type === 'warning' ? 'Attention' : "Ambers Roots")));
                 const confirmText = options.confirmText || 'OK';
 
                 titleEl.textContent = title;

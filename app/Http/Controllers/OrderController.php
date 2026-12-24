@@ -60,7 +60,7 @@ class OrderController extends Controller
                 } else {
                     $cleanPrice = preg_replace('/[^0-9.]/', '', (string)($item['price'] ?? 0));
                     $unitPrice = (float)($cleanPrice ?: 2450);
-                    $title = $item['title'] ?? "Amber's Roots Herbal Hair Oil";
+                    $title = $item['title'] ?? "Ambers Roots Herbal Hair Oil";
                     $icon = $item['icon'] ?? 'fa-bottle-droplet';
                 }
 
@@ -103,7 +103,7 @@ class OrderController extends Controller
                 }
             } else {
                 $unitPrice = 2450.0;
-                $title = "Amber's Roots 100% Herbal Hair Growth Oil";
+                $title = "Ambers Roots 100% Herbal Hair Growth Oil";
                 $icon = 'fa-bottle-droplet';
             }
 
@@ -166,7 +166,7 @@ class OrderController extends Controller
             $itemsText .= "• {$it['title']} (Qty: {$it['qty']}) - Rs. " . number_format($it['total']) . "\n";
         }
 
-        $waMessage = "🌿 *New Order - Amber's Roots Herbal Care*\n"
+        $waMessage = "🌿 *New Order - Ambers Roots Herbal Care*\n"
             . "──────────────────────\n"
             . "📦 *Order Number:* #{$order->order_number}\n"
             . "👤 *Customer:* {$order->customer_name}\n"
@@ -187,13 +187,12 @@ class OrderController extends Controller
 
         $waMessage .= "\nPlease confirm my order and share dispatch details. Thank you!";
 
-        $rawWa = \App\Models\Setting::get('whatsapp_number', '923272222180');
+        $rawWa = \App\Models\Setting::get('whatsapp_number', '');
         $whatsappPhone = preg_replace('/[^0-9]/', '', (string)$rawWa);
-        if (str_starts_with($whatsappPhone, '0')) {
+        if ($whatsappPhone && str_starts_with($whatsappPhone, '0')) {
             $whatsappPhone = '92' . substr($whatsappPhone, 1);
         }
-        $whatsappPhone = $whatsappPhone ?: '923272222180';
-        $whatsappUrl = 'https://wa.me/' . $whatsappPhone . '?text=' . rawurlencode($waMessage);
+        $whatsappUrl = $whatsappPhone ? ('https://wa.me/' . $whatsappPhone . '?text=' . rawurlencode($waMessage)) : null;
 
         return response()->json([
             'success' => true,

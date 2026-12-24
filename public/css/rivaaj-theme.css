@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Amber's Roots - Premium Luxury Herbal Hair Care Design System
-   Amber's Roots Official Theme
+   Ambers Roots - Premium Luxury Herbal Hair Care Design System
+   Ambers Roots Official Theme
    ========================================================================== */
 
 :root {
-    /* Color Palette - Amber's Roots Herbal Luxury System */
+    /* Color Palette - Ambers Roots Herbal Luxury System */
     --rm-gold-primary: #c9931b;
     --rm-gold-light: #fae092;
     --rm-gold-dark: #8c5e03;
@@ -12,20 +12,20 @@
     --rm-gold-subtle: rgba(201, 147, 27, 0.12);
     --rm-gold-border: rgba(201, 147, 27, 0.28);
     
-    /* Deep Botanical Forest Green Foundation (Extracted from Amber's Roots Logo) */
-    --rm-botanical-deep: #05220c;
-    --rm-botanical-dark: #0a2d14;
-    --rm-botanical-primary: #12431f;
-    --rm-botanical-leaf: #2e7d32;
+    /* Deep Botanical Forest Green Foundation (Extracted from Ambers Roots Logo) */
+    --rm-botanical-deep: #062112;
+    --rm-botanical-dark: #0a331a;
+    --rm-botanical-primary: #0f4423;
+    --rm-botanical-leaf: #2d6a4f;
     --rm-botanical-light: #eaf3ec;
     
     /* Dark Surface Palette - Deep Botanical Obsidian */
-    --rm-dark: #0a3818;
-    --rm-dark-surface: #0e441f;
-    --rm-dark-elevated: #145227;
+    --rm-dark: #062112;
+    --rm-dark-surface: #0a331a;
+    --rm-dark-elevated: #0f4423;
     
     /* Warm Organic Cream & Neutral Backgrounds */
-    --rm-cream-bg: #faf8f3;
+    --rm-cream-bg: #fbf9f4;
     --rm-white: #ffffff;
     --rm-text-dark: #0a1b0f;
     --rm-text-muted: #536458;
@@ -169,8 +169,8 @@ button {
    TOP ANNOUNCEMENT BAR
    ========================================================================== */
 .rm-announcement-bar {
-    background: #235031;
-    color: #ffffff;
+    background: var(--rm-announcement-bg, var(--rm-botanical-deep));
+    color: var(--rm-announcement-text, var(--rm-gold-light));
     font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: 0.04em;
@@ -647,9 +647,11 @@ button {
     overflow-y: auto;
 }
 
-.rm-modal-backdrop.is-open {
-    opacity: 1;
-    visibility: visible;
+.rm-modal-backdrop.is-open,
+.rm-modal-backdrop.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
 }
 
 /* Auth / Login Modal Box */
@@ -1271,7 +1273,7 @@ button {
 }
 
 /* ==========================================================================
-   FOOTER (Amber's Roots Luxury Style)
+   FOOTER (Ambers Roots Luxury Style)
    ========================================================================== */
 .rm-footer {
     background: var(--rm-dark);
@@ -1523,7 +1525,7 @@ button {
 }
 
 /* ==========================================================================
-   AMBER'S ROOTS SUBTLE PERFORMANCE ANIMATIONS
+   AMBERS ROOTS SUBTLE PERFORMANCE ANIMATIONS
    ========================================================================== */
 @keyframes rmHeroFadeIn {
     0% {
@@ -1616,14 +1618,27 @@ button {
 }
 
 .rm-hero-title-main {
-    color: var(--rm-dark) !important; /* Exact deep botanical dark green matching the footer */
+    color: #ffffff !important;
     background: none !important;
-    -webkit-text-fill-color: var(--rm-dark) !important;
-    display: inline-block;
+    -webkit-text-fill-color: #ffffff !important;
+    display: inline-block !important;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85) !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.03em !important;
 }
 
-.rm-hero-title-gold,
-.rm-hero-title span:not(.rm-hero-title-main) {
+.rm-hero-brand-gold {
+    color: #ffd977 !important;
+    -webkit-text-fill-color: #ffd977 !important;
+    background: linear-gradient(135deg, #fff3c4 0%, #ffd977 40%, #e5b842 70%, #d49a24 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: 0 0 30px rgba(229, 184, 66, 0.5) !important;
+    display: inline-block !important;
+}
+
+.rm-hero-title-gold {
     background: var(--rm-gold-gradient);
     -webkit-background-clip: text;
     background-clip: text;
@@ -2580,6 +2595,439 @@ button {
     }
     .rm-wa-tooltip {
         display: none;
+    }
+}
+
+/* ==========================================================================
+   AMBERS ROOTS - MASTER MOBILE & TABLET RESPONSIVE SUITE
+   Fully responsive across 320px (Phones) to 1024px (Tablets / iPads)
+   ========================================================================== */
+
+/* 1. Universal Layout & Fluid Screen Guard */
+html, body {
+    overflow-x: clip !important;
+    max-width: 100vw !important;
+    width: 100% !important;
+    position: relative;
+    -webkit-overflow-scrolling: touch;
+}
+
+main, section, header, footer {
+    max-width: 100vw !important;
+    overflow-x: clip;
+}
+
+/* 2. Prevent iOS Safari auto-zoom on input focus */
+@media (max-width: 768px) {
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+}
+
+/* 3. TABLET OPTIMIZATIONS (768px - 1024px, e.g. iPad, iPad Mini, Galaxy Tab) */
+@media (max-width: 1024px) {
+    .rm-navbar {
+        padding: 12px 20px !important;
+        gap: 16px !important;
+    }
+
+    .rm-navbar-logo {
+        height: 38px !important;
+    }
+
+    .rm-nav-menu {
+        gap: 20px !important;
+    }
+
+    .rm-nav-link {
+        font-size: 0.88rem !important;
+    }
+
+    .rm-hero-container {
+        padding: 40px 20px 50px !important;
+        gap: 28px !important;
+    }
+
+    .rm-hero-title {
+        font-size: clamp(2rem, 4vw, 2.7rem) !important;
+        line-height: 1.15 !important;
+    }
+
+    .rm-hero-subtitle {
+        font-size: 0.95rem !important;
+        max-width: 100% !important;
+    }
+
+    .rm-hero-price-card {
+        max-width: 100% !important;
+    }
+
+    .rm-benefits-grid,
+    .rm-trust-guarantees-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 16px !important;
+    }
+
+    .rm-carousel-slide {
+        flex: 0 0 calc((100% - 20px) / 2) !important;
+        max-width: calc((100% - 20px) / 2) !important;
+    }
+
+    .rm-footer-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 32px !important;
+    }
+}
+
+/* 4. MOBILE SCREENS & SMALL TABLETS (<= 768px) */
+@media (max-width: 768px) {
+    /* Navbar Mobile Adaptations */
+    .rm-navbar {
+        padding: 10px 14px !important;
+        gap: 10px !important;
+    }
+
+    .rm-navbar-logo {
+        height: 34px !important;
+    }
+
+    .rm-nav-actions {
+        gap: 6px !important;
+    }
+
+    .rm-action-btn {
+        width: 38px !important;
+        height: 38px !important;
+        font-size: 0.95rem !important;
+    }
+
+    /* Hero Section Stacking & Fluid Spacing */
+    .rm-hero-container {
+        grid-template-columns: 1fr !important;
+        text-align: center !important;
+        padding: 24px 14px 44px !important;
+        gap: 28px !important;
+    }
+
+    .rm-hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .rm-hero-badge {
+        font-size: 0.72rem !important;
+        padding: 5px 12px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .rm-hero-title {
+        font-size: clamp(1.65rem, 6.5vw, 2.2rem) !important;
+        line-height: 1.18 !important;
+        margin-bottom: 14px !important;
+    }
+
+    .rm-hero-subtitle {
+        font-size: 0.88rem !important;
+        line-height: 1.55 !important;
+        margin-bottom: 20px !important;
+        text-align: center !important;
+    }
+
+    .rm-hero-price-card {
+        width: 100% !important;
+        padding: 14px 16px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .rm-hero-price-line {
+        justify-content: center !important;
+        gap: 10px !important;
+    }
+
+    .rm-hero-price-current {
+        font-size: 1.65rem !important;
+    }
+
+    .rm-hero-delivery-tag {
+        justify-content: center !important;
+        font-size: 0.76rem !important;
+        text-align: center !important;
+    }
+
+    /* Full-width Touch-Friendly Hero Buttons */
+    .rm-hero-cta-group {
+        width: 100% !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        margin-bottom: 18px !important;
+    }
+
+    .rm-btn-primary.rm-hero-cta-order,
+    .rm-btn-secondary.rm-hero-cta-wa {
+        width: 100% !important;
+        min-height: 48px !important;
+        padding: 12px 18px !important;
+        font-size: 0.92rem !important;
+        justify-content: center !important;
+        border-radius: 9999px !important;
+        box-sizing: border-box !important;
+    }
+
+    .rm-hero-social-proof {
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    /* Bottle Visual & Orbiting Chips on Mobile */
+    .rm-hero-visual {
+        width: 100% !important;
+        max-width: 360px !important;
+        margin: 0 auto !important;
+    }
+
+    .rm-hero-bottle-stage {
+        padding: 16px 10px !important;
+    }
+
+    .rm-hero-bottle-wrap {
+        height: min(320px, 60vw) !important;
+        max-width: 100% !important;
+    }
+
+    .rm-orbit {
+        inset: -12px !important;
+    }
+
+    .rm-orbit-chip {
+        font-size: 0.62rem !important;
+        padding: 3px 8px !important;
+    }
+
+    .rm-hero-floating-badge {
+        position: static !important;
+        width: 100% !important;
+        margin-top: 14px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Value Pillars Section */
+    .rm-value-pillars-section {
+        padding: 24px 14px !important;
+    }
+
+    .rm-benefits-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    .rm-pillar-item {
+        padding: 14px 16px !important;
+    }
+
+    /* Home Center Product Showcase */
+    .rm-home-center-product-container {
+        padding: 30px 14px !important;
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+        text-align: center !important;
+    }
+
+    .rm-hm-info {
+        padding: 0 !important;
+    }
+
+    .rm-hm-points {
+        justify-items: center !important;
+        text-align: left !important;
+        max-width: 360px !important;
+        margin: 0 auto 20px !important;
+    }
+
+    .rm-hm-btns {
+        flex-direction: column !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .rm-hm-btn-order,
+    .rm-hm-btn-wa {
+        width: 100% !important;
+        min-height: 48px !important;
+        justify-content: center !important;
+        font-size: 0.92rem !important;
+        border-radius: 9999px !important;
+    }
+
+    /* Reviews Section Mobile */
+    .rm-reviews-master-section {
+        padding: 36px 12px 48px !important;
+    }
+
+    .rm-reviews-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 16px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .rm-reviews-title {
+        font-size: 1.45rem !important;
+    }
+
+    .rm-reviews-actions {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+    }
+
+    .rm-btn-write-review {
+        flex: 1 !important;
+        justify-content: center !important;
+        min-height: 42px !important;
+    }
+
+    .rm-carousel-slide {
+        flex: 0 0 calc(100vw - 36px) !important;
+        max-width: 320px !important;
+    }
+
+    /* Trust & Guarantee Cards */
+    .rm-trust-master-section {
+        padding: 36px 14px !important;
+    }
+
+    .rm-trust-guarantees-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+
+    .rm-guarantee-box {
+        padding: 18px 16px !important;
+    }
+
+    /* Bottom Sticky Order Bar & Safe Spacing */
+    body.rm-has-sticky-bar {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    .rm-sticky-bar {
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    .rm-sticky-bar-order {
+        height: 44px !important;
+        padding: 0 18px !important;
+        font-size: 0.88rem !important;
+    }
+
+    .rm-sticky-bar-wa {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 1.35rem !important;
+    }
+
+    /* Floating WhatsApp on Mobile (lift above sticky bar when visible) */
+    .rm-floating-wa {
+        bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 14px !important;
+        width: 50px !important;
+        height: 50px !important;
+        font-size: 1.75rem !important;
+    }
+
+    /* Responsive Modals */
+    .rm-modal-backdrop {
+        padding: 12px !important;
+    }
+
+    .rm-modal-box {
+        width: min(calc(100vw - 20px), 520px) !important;
+        max-height: 90vh !important;
+        padding: 18px 16px !important;
+        border-radius: 16px !important;
+        margin: auto !important;
+    }
+
+    /* Footer Mobile */
+    .rm-footer {
+        padding: 44px 16px calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    .rm-footer-grid {
+        grid-template-columns: 1fr !important;
+        gap: 28px !important;
+        text-align: center !important;
+    }
+
+    .rm-footer-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .rm-footer-socials {
+        justify-content: center !important;
+    }
+
+    .rm-footer-links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .rm-footer-links a {
+        justify-content: center !important;
+        min-height: 38px !important;
+    }
+}
+
+/* 5. ULTRA-COMPACT SCREENS (<= 380px, e.g. iPhone SE, Galaxy Fold front screen) */
+@media (max-width: 380px) {
+    .rm-navbar {
+        padding: 8px 10px !important;
+    }
+
+    .rm-navbar-logo {
+        height: 30px !important;
+    }
+
+    .rm-hero-title {
+        font-size: 1.45rem !important;
+    }
+
+    .rm-hero-price-current {
+        font-size: 1.45rem !important;
+    }
+
+    .rm-btn-primary.rm-hero-cta-order,
+    .rm-btn-secondary.rm-hero-cta-wa {
+        font-size: 0.84rem !important;
+        min-height: 44px !important;
+        padding: 10px 12px !important;
+    }
+
+    .rm-carousel-slide {
+        flex: 0 0 calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+    }
+
+    .rm-sticky-bar-price strong {
+        font-size: 1rem !important;
+    }
+
+    .rm-sticky-bar-order {
+        padding: 0 12px !important;
+        font-size: 0.8rem !important;
     }
 }
 

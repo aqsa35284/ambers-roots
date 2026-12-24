@@ -1,27 +1,29 @@
 @extends('layouts.app')
 
 @section('title', "Checkout – Amber's Roots")
+@section('meta_robots', 'noindex, nofollow')
 
 @section('content')
-<!-- Page Header (Luxury Amber's Roots Theme) -->
+<!-- Page Header (Luxury Ambers Roots Theme) -->
 <div class="an-co-header-wrap">
+    <!-- NEW: animated light rays + floating herbs (decorative) -->
+    <div class="rm-pg-rays" aria-hidden="true"></div>
+    <div class="rm-pg-fx" id="rmCheckoutFx" aria-hidden="true"></div>
     <div class="an-co-header-inner">
-        <div class="an-co-breadcrumbs">
-            <a href="{{ url('/') }}"><i class="fa-solid fa-house" style="font-size: 0.72rem;"></i> HOME</a>
-            <span class="an-co-bc-sep"><i class="fa-solid fa-chevron-right"></i></span>
-            <a href="{{ url('/cart') }}">CART</a>
-            <span class="an-co-bc-sep"><i class="fa-solid fa-chevron-right"></i></span>
-            <span class="an-co-bc-current">EXPRESS CHECKOUT</span>
-        </div>
-        <div class="an-co-badge">
-            <i class="fa-solid fa-shield-halved"></i> 256-Bit SSL Encrypted &bull; Official Amber's Roots Store
-        </div>
         <h1 class="an-co-title">Express Checkout</h1>
         <p class="an-co-subtitle">
             <span><i class="fa-solid fa-truck-fast text-gold"></i> Free Doorstep Delivery Across Pakistan</span>
             <span class="an-sub-sep">&bull;</span>
             <span><i class="fa-solid fa-hand-holding-dollar text-gold"></i> Cash on Delivery (Pay When You Receive)</span>
         </p>
+    </div>
+</div>
+
+<!-- NEW: Benefits ticker strip -->
+<div class="rm-pg-ticker" aria-label="Store benefits">
+    <div class="rm-pg-ticker-track">
+        <span class="rm-pg-ticker-item"><i class="fa-solid fa-truck-fast"></i> Free Doorstep Delivery</span><span class="rm-pg-ticker-sep">&#10022;</span><span class="rm-pg-ticker-item"><i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery</span><span class="rm-pg-ticker-sep">&#10022;</span><span class="rm-pg-ticker-item"><i class="fa-solid fa-box-open"></i> Open Parcel Allowed</span><span class="rm-pg-ticker-sep">&#10022;</span><span class="rm-pg-ticker-item"><i class="fa-solid fa-clock"></i> 2-4 Days Delivery</span><span class="rm-pg-ticker-sep">&#10022;</span><span class="rm-pg-ticker-item"><i class="fa-solid fa-leaf"></i> 100% Herbal</span><span class="rm-pg-ticker-sep">&#10022;</span>
+        <span aria-hidden="true" style="display: contents;"><span class="rm-pg-ticker-item"><i class="fa-solid fa-truck-fast"></i> Free Doorstep Delivery</span><span class="rm-pg-ticker-sep">&#10022;</span><span class="rm-pg-ticker-item"><i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery</span><span class="rm-pg-ticker-sep">&#10022;</span><span class="rm-pg-ticker-item"><i class="fa-solid fa-box-open"></i> Open Parcel Allowed</span><span class="rm-pg-ticker-sep">&#10022;</span><span class="rm-pg-ticker-item"><i class="fa-solid fa-clock"></i> 2-4 Days Delivery</span><span class="rm-pg-ticker-sep">&#10022;</span><span class="rm-pg-ticker-item"><i class="fa-solid fa-leaf"></i> 100% Herbal</span><span class="rm-pg-ticker-sep">&#10022;</span></span>
     </div>
 </div>
 
@@ -162,8 +164,8 @@
                     <!-- Populated dynamically via JS -->
                 </div>
 
-                <!-- Coupon Promo Code Input -->
-                <div class="an-promo-wrap">
+                <!-- Coupon Promo Code Input (Hidden as per store requirements) -->
+                <div class="an-promo-wrap" style="display: none !important;">
                     <div class="an-promo-input-group">
                         <input type="text" id="couponInput" placeholder="Promo code (e.g. AMBERS10)" class="an-promo-input">
                         <button type="button" onclick="applyCouponCode()" class="an-promo-btn">
@@ -202,10 +204,15 @@
                     </div>
                 </div>
 
-                <!-- WhatsApp Place Order Button -->
+                <!-- Order Button -->
                 <button type="button" id="placeOrderBtn" class="an-btn-place-order" onclick="document.getElementById('hiddenFormSubmitBtn').click();">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span>Place Order via WhatsApp (COD)</span>
+                    @if(!empty($whatsappNumber))
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>Place Order via WhatsApp (COD)</span>
+                    @else
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <span>Place Order (Cash on Delivery)</span>
+                    @endif
                 </button>
 
                 <!-- Trust Guarantees Highlights -->
@@ -244,7 +251,7 @@
         </div>
 
         <h2 class="an-success-title">Order Placed Successfully!</h2>
-        <p class="an-success-subtitle">Thank you for choosing Amber's Roots. We are preparing your fresh herbal package for priority dispatch.</p>
+        <p class="an-success-subtitle">Thank you for choosing Ambers Roots. We are preparing your fresh herbal package for priority dispatch.</p>
 
         <div class="an-co-success-card">
             <div class="an-success-detail-row">
@@ -266,22 +273,39 @@
         </div>
 
         <div class="an-success-actions">
+            @if(!empty($whatsappNumber))
             <a id="successWhatsAppBtn" href="#" target="_blank" class="an-btn-place-order" style="display: inline-flex; width: auto; padding: 12px 28px; text-decoration: none; align-items: center; gap: 10px; font-size: 1rem;">
                 <i class="fa-brands fa-whatsapp" style="font-size: 1.25rem;"></i>
                 <span>Confirm on WhatsApp</span>
             </a>
+            @endif
             <a href="{{ url('/') }}" class="an-btn-return-home">
                 <i class="fa-solid fa-house"></i> Return to Home
             </a>
         </div>
     </div>
 </section>
+
+{{-- Sticky mobile place-order bar (phones only, shows while the main button is off screen) --}}
+<div class="an-co-sticky" id="anCoSticky">
+    <div class="an-co-sticky-total">
+        <span>Total Payable (COD)</span>
+        <strong id="anCoStickyTotal">Rs. 0</strong>
+    </div>
+    <button type="button" class="an-co-sticky-btn" id="anCoStickyBtn">
+        @if(!empty($whatsappNumber))
+            <i class="fa-brands fa-whatsapp"></i> Place Order
+        @else
+            <i class="fa-solid fa-truck-fast"></i> Place Order
+        @endif
+    </button>
+</div>
 @endsection
 
 @push('styles')
 <style>
 /* ==========================================================================
-   AMBER'S ROOTS LUXURY CHECKOUT THEME
+   AMBERS ROOTS LUXURY CHECKOUT THEME
    ========================================================================== */
 :root {
     --ar-gold: #c5a059;
@@ -839,6 +863,7 @@ body {
 
 /* Promo Code Section */
 .an-promo-wrap {
+    display: none !important;
     margin: 14px 0 16px;
     padding-bottom: 14px;
     border-bottom: 1px solid #f1ece2;
@@ -1096,7 +1121,7 @@ body {
 }
 
 .an-co-success-card {
-    background: #faf8f5;
+    background: var(--rm-cream-bg);
     border: 1.5px solid #ece5d8;
     border-radius: 14px;
     padding: 20px 22px;
@@ -1530,6 +1555,511 @@ body {
         font-size: 2.6rem !important;
     }
 }
+
+/* ==========================================================================
+   NEW: SHARED CINEMATIC EFFECTS (rays, floating herbs, ticker, reveal)
+   ========================================================================== */
+.rm-pg-rays {
+    position: absolute;
+    inset: -60%;
+    z-index: 0;
+    pointer-events: none;
+    background: conic-gradient(from 0deg at 50% 50%,
+        transparent 0%, rgba(223, 177, 91, 0.12) 3%, transparent 7%,
+        transparent 25%, rgba(223, 177, 91, 0.09) 28%, transparent 33%,
+        transparent 55%, rgba(223, 177, 91, 0.11) 58%, transparent 63%,
+        transparent 80%, rgba(223, 177, 91, 0.08) 83%, transparent 88%);
+    animation: rmPgRays 50s linear infinite;
+}
+
+@keyframes rmPgRays {
+    to { transform: rotate(360deg); }
+}
+
+.rm-pg-fx {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.rm-pg-leaf {
+    position: absolute;
+    top: 100%;
+    color: rgba(120, 210, 150, 0.2);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: rmPgLeaf var(--rm-dur, 22s) linear var(--rm-delay, 0s) infinite;
+}
+
+.rm-pg-leaf.is-gold {
+    color: rgba(246, 210, 122, 0.32);
+}
+
+.rm-pg-dot {
+    position: absolute;
+    top: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(246, 210, 122, 0.95) 0%, rgba(201, 147, 27, 0.4) 55%, transparent 100%);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: rmPgDust var(--rm-dur, 16s) ease-in-out var(--rm-delay, 0s) infinite;
+}
+
+@keyframes rmPgLeaf {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translate3d(var(--rm-drift, 40px), -520px, 0) rotate(var(--rm-spin, 120deg)); opacity: 0; }
+}
+
+@keyframes rmPgDust {
+    0%   { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+    15%  { opacity: 0.9; }
+    85%  { opacity: 0.8; }
+    100% { transform: translate3d(var(--rm-drift, 20px), -500px, 0) scale(0.7); opacity: 0; }
+}
+
+@keyframes rmPgShimmer {
+    0%   { background-position: 220% 0; }
+    100% { background-position: -220% 0; }
+}
+
+@keyframes rmPgRise {
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rmPgCta {
+    0%, 100% { box-shadow: 0 6px 20px rgba(201, 147, 27, 0.35); }
+    50%      { box-shadow: 0 6px 34px rgba(223, 177, 91, 0.75); }
+}
+
+/* Scroll reveal: hidden state is added by JS, so content shows without JS.
+   Uses an animation (not a transition) so hover effects on the same element keep working. */
+.rm-pg-pre {
+    opacity: 0;
+}
+
+.rm-pg-in {
+    animation: rmPgRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Benefits ticker strip */
+.rm-pg-ticker {
+    background: linear-gradient(90deg, #072610 0%, #0a3818 50%, #072610 100%);
+    border-top: 1px solid rgba(223, 177, 91, 0.35);
+    border-bottom: 1px solid rgba(223, 177, 91, 0.35);
+    overflow: hidden;
+    padding: 12px 0;
+}
+
+.rm-pg-ticker-track {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    width: max-content;
+    animation: rmPgTicker 38s linear infinite;
+}
+
+.rm-pg-ticker:hover .rm-pg-ticker-track {
+    animation-play-state: paused;
+}
+
+.rm-pg-ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+}
+
+.rm-pg-ticker-item i {
+    color: #f6d27a;
+}
+
+.rm-pg-ticker-sep {
+    color: rgba(223, 177, 91, 0.7);
+    font-size: 0.8rem;
+}
+
+@keyframes rmPgTicker {
+    to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rm-pg-rays,
+    .rm-pg-leaf,
+    .rm-pg-dot,
+    .rm-pg-ticker-track,
+    .rm-pg-in {
+        animation: none !important;
+    }
+    .rm-pg-leaf,
+    .rm-pg-dot {
+        display: none;
+    }
+    .rm-pg-pre {
+        opacity: 1;
+    }
+}
+
+/* ==========================================================================
+   NEW: CHECKOUT CINEMATIC POLISH (dark green + gold)
+   ========================================================================== */
+.an-co-header-wrap {
+    position: relative;
+    overflow: hidden !important;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(201, 147, 27, 0.28) 0%, transparent 60%),
+        linear-gradient(135deg, #041a0b 0%, #0a3818 52%, #06220e 100%) !important;
+    padding: clamp(46px, 6vw, 70px) 20px clamp(38px, 5vw, 56px);
+    border-bottom: 2px solid rgba(197, 160, 89, 0.5);
+}
+
+.an-co-header-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.an-co-header-inner > * {
+    animation: rmPgRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.an-co-header-inner > *:nth-child(1) { animation-delay: 0.05s; }
+.an-co-header-inner > *:nth-child(2) { animation-delay: 0.15s; }
+.an-co-header-inner > *:nth-child(3) { animation-delay: 0.26s; }
+.an-co-header-inner > *:nth-child(4) { animation-delay: 0.38s; }
+
+.an-co-breadcrumbs,
+.an-co-breadcrumbs a {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.an-co-breadcrumbs a:hover {
+    color: #ffffff;
+}
+
+.an-co-bc-sep {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.an-co-bc-current {
+    color: #f6d27a;
+}
+
+.an-co-badge {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(223, 177, 91, 0.5);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.an-co-badge i {
+    color: #f6d27a;
+}
+
+.an-co-title {
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    background: linear-gradient(100deg, #ffffff 0%, #fff3c4 30%, #f6d27a 50%, #fff3c4 70%, #ffffff 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: rmPgRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.26s backwards, rmPgShimmer 6s linear infinite;
+}
+
+.an-co-subtitle,
+.an-co-subtitle span {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.an-co-subtitle .text-gold {
+    color: #f6d27a;
+}
+
+.an-sub-sep {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 640px) {
+    .an-co-header-wrap {
+        padding: 34px 14px 28px !important;
+    }
+}
+
+/* Form cards */
+.an-co-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.an-co-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #c9931b, #f6d27a, #c9931b);
+    background-size: 200% 100%;
+    animation: rmCoBar 4s linear infinite;
+}
+
+@keyframes rmCoBar {
+    to { background-position: -200% 0; }
+}
+
+.an-co-card:hover {
+    transform: translateY(-3px);
+}
+
+.an-co-card {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.3s ease;
+}
+
+.an-step-num {
+    background: linear-gradient(135deg, #0a3818 0%, #06220e 100%);
+    color: #f6d27a;
+    border-color: rgba(223, 177, 91, 0.6);
+    box-shadow: 0 4px 12px rgba(6, 34, 14, 0.25);
+}
+
+.an-co-input:focus {
+    border-color: var(--ar-gold, #c5a059);
+    box-shadow: 0 0 0 3px rgba(201, 147, 27, 0.2);
+}
+
+.an-co-input:focus + .an-input-icon,
+.an-input-wrap:focus-within .an-input-icon {
+    color: var(--ar-gold-dark, #9e7a33);
+}
+
+.an-pay-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.an-pay-box::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.55) 50%, transparent 62%);
+    transform: translateX(-130%);
+    animation: rmCoShine 7s ease-in-out 1.5s infinite;
+    pointer-events: none;
+}
+
+@keyframes rmCoShine {
+    0%, 55% { transform: translateX(-130%); }
+    100%    { transform: translateX(130%); }
+}
+
+/* Summary box */
+.an-co-summary-box {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 48px -10px rgba(6, 34, 14, 0.22), 0 0 0 1px rgba(197, 160, 89, 0.2);
+}
+
+.an-co-summary-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #c9931b, #f6d27a, #c9931b);
+    background-size: 200% 100%;
+    animation: rmCoBar 4s linear infinite;
+}
+
+.an-co-summary-total-val {
+    background: linear-gradient(135deg, #0a3818 0%, #2d6a4f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.an-btn-place-order {
+    animation: rmCoPulse 2.8s ease-in-out infinite;
+}
+
+.an-btn-place-order:disabled {
+    animation: none;
+    opacity: 0.8;
+    cursor: wait;
+}
+
+@keyframes rmCoPulse {
+    0%, 100% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35); }
+    50%      { box-shadow: 0 8px 34px rgba(37, 211, 102, 0.7); }
+}
+
+.an-trust-pill {
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.an-trust-pill:hover {
+    transform: translateY(-2px);
+    border-color: var(--ar-gold, #c5a059);
+    background: #ffffff;
+}
+
+/* Success view */
+.an-co-success-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.an-co-success-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #c9931b, #f6d27a, #c9931b);
+}
+
+.an-success-icon-wrap {
+    position: relative;
+    animation: rmCoPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.an-success-icon-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 3px solid rgba(22, 163, 74, 0.5);
+    animation: rmCoRing 2s ease-out 0.6s infinite;
+}
+
+@keyframes rmCoPop {
+    from { transform: scale(0.2); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes rmCoRing {
+    0%   { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+.an-co-success-container .an-success-title,
+.an-co-success-container .an-success-subtitle,
+.an-co-success-container .an-co-success-card,
+.an-co-success-container .an-success-actions {
+    animation: rmPgRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.an-co-success-container .an-success-title { animation-delay: 0.2s; }
+.an-co-success-container .an-success-subtitle { animation-delay: 0.3s; }
+.an-co-success-container .an-co-success-card { animation-delay: 0.4s; }
+.an-co-success-container .an-success-actions { animation-delay: 0.5s; }
+
+/* Sticky mobile place-order bar */
+.an-co-sticky {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .an-co-sticky {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 900;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: linear-gradient(180deg, #0a3818 0%, #06220e 100%);
+        border-top: 1.5px solid rgba(223, 177, 91, 0.5);
+        box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.25);
+        transform: translateY(115%);
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .an-co-sticky.is-visible {
+        transform: translateY(0);
+    }
+
+    body.an-has-co-sticky {
+        padding-bottom: 76px;
+    }
+}
+
+.an-co-sticky-total {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    flex: 1;
+    min-width: 0;
+}
+
+.an-co-sticky-total span {
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.an-co-sticky-total strong {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #f6d27a;
+}
+
+.an-co-sticky-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+    flex-shrink: 0;
+}
+
+.an-co-sticky-btn:disabled {
+    opacity: 0.75;
+    cursor: wait;
+}
+
+.an-co-sticky-btn i {
+    font-size: 1.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .an-co-header-inner > *,
+    .an-co-title,
+    .an-co-card::before,
+    .an-co-summary-box::before,
+    .an-pay-box::after,
+    .an-btn-place-order,
+    .an-success-icon-wrap,
+    .an-success-icon-wrap::after,
+    .an-co-success-container .an-success-title,
+    .an-co-success-container .an-success-subtitle,
+    .an-co-success-container .an-co-success-card,
+    .an-co-success-container .an-success-actions {
+        animation: none !important;
+    }
+}
 </style>
 @endpush
 
@@ -1544,8 +2074,8 @@ body {
     });
 
     function sanitizeItemTitle(title) {
-        if (!title) return "Amber's Roots 100% Herbal Hair Growth Oil";
-        return String(title).replace(/Rivaaj\s*Mahal/gi, "Amber's Roots").replace(/\bRivaaj\b/gi, "Amber's Roots");
+        if (!title) return "Ambers Roots 100% Herbal Hair Growth Oil";
+        return String(title).replace(/Rivaaj\s*Mahal/gi, "Ambers Roots").replace(/\bRivaaj\b/gi, "Ambers Roots");
     }
 
     function removeCheckoutItem(index) {
@@ -1634,7 +2164,7 @@ body {
         if (!cart || cart.length === 0) {
             // Default to single active hair oil for quick checkout if cart is empty
             const fallbackItem = {
-                title: "Amber's Roots 100% Herbal Hair Growth Oil",
+                title: "Ambers Roots 100% Herbal Hair Growth Oil",
                 price: "Rs. 2,450",
                 image: "/assets/product/1000082361.jpg",
                 quantity: 1
@@ -1730,7 +2260,7 @@ body {
             icon: it.icon || 'fa-bottle-droplet',
             image: getItemImage(it)
         })) : [{
-            title: "Amber's Roots 100% Herbal Hair Growth Oil",
+            title: "Ambers Roots 100% Herbal Hair Growth Oil",
             slug: 'ambers-roots-hair-oil',
             price: 2450,
             qty: 1,
@@ -1774,7 +2304,13 @@ body {
                 document.getElementById('successOrderId').textContent = '#' + data.order_number;
                 document.getElementById('successDeliverTo').textContent = `${data.customer_name}, ${data.shipping_address}, ${data.city} (${data.customer_phone})`;
                 document.getElementById('successTotalAmount').textContent = data.total_formatted;
-                document.getElementById('successWhatsAppBtn').href = data.whatsapp_url;
+                const waBtn = document.getElementById('successWhatsAppBtn');
+                if (data.whatsapp_url && waBtn) {
+                    waBtn.href = data.whatsapp_url;
+                    waBtn.style.display = 'inline-flex';
+                } else if (waBtn) {
+                    waBtn.style.display = 'none';
+                }
 
                 // Clear cart in localStorage
                 if (window.RivaajCart) {
@@ -1786,17 +2322,19 @@ body {
                 document.getElementById('checkoutSuccessView').style.display = 'block';
                 window.scrollTo({ top: 30, behavior: 'smooth' });
 
-                // Open WhatsApp in new tab for customer convenience
-                try {
-                    window.open(data.whatsapp_url, '_blank');
-                } catch (e) {
-                    // Browser popup blocker fallback
+                // Open WhatsApp if URL available
+                if (data.whatsapp_url) {
+                    try {
+                        window.open(data.whatsapp_url, '_blank');
+                    } catch (e) {
+                        // Browser popup blocker fallback
+                    }
                 }
             } else {
                 AmberAlert.error(data.message || 'Could not place order. Please check your delivery information.', 'Order Placement Failed');
                 if (btn) {
                     btn.disabled = false;
-                    btn.innerHTML = '<i class="fa-brands fa-whatsapp"></i> <span>Place Order via WhatsApp (COD)</span>';
+                    btn.innerHTML = '{!! !empty($whatsappNumber) ? '<i class=\"fa-brands fa-whatsapp\"></i> <span>Place Order via WhatsApp (COD)</span>' : '<i class=\"fa-solid fa-truck-fast\"></i> <span>Place Order (Cash on Delivery)</span>' !!}';
                 }
             }
         })
@@ -1804,9 +2342,106 @@ body {
             AmberAlert.error(err.message || 'A network error occurred. Please try again.', 'Connection Notice');
             if (btn) {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fa-brands fa-whatsapp"></i> <span>Place Order via WhatsApp (COD)</span>';
+                btn.innerHTML = '{!! !empty($whatsappNumber) ? '<i class=\"fa-brands fa-whatsapp\"></i> <span>Place Order via WhatsApp (COD)</span>' : '<i class=\"fa-solid fa-truck-fast\"></i> <span>Place Order (Cash on Delivery)</span>' !!}';
             }
         });
     }
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // NEW: floating herbs + golden dust in the hero (skipped for reduced motion)
+    (function () {
+        var host = document.getElementById('rmCheckoutFx');
+        if (!host || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+        var small = window.innerWidth < 768;
+        var rand = function (min, max) { return Math.random() * (max - min) + min; };
+        var icons = ['fa-leaf', 'fa-seedling', 'fa-leaf'];
+        var frag = document.createDocumentFragment();
+        var i, el;
+        for (i = 0; i < (small ? 7 : 12); i++) {
+            el = document.createElement('i');
+            el.className = 'fa-solid ' + icons[i % icons.length] + ' rm-pg-leaf' + (i % 4 === 0 ? ' is-gold' : '');
+            el.style.left = rand(2, 96).toFixed(1) + '%';
+            el.style.fontSize = rand(16, 38).toFixed(0) + 'px';
+            el.style.setProperty('--rm-dur', rand(14, 26).toFixed(1) + 's');
+            el.style.setProperty('--rm-delay', (-rand(0, 24)).toFixed(1) + 's');
+            el.style.setProperty('--rm-drift', rand(-70, 70).toFixed(0) + 'px');
+            el.style.setProperty('--rm-spin', rand(-200, 200).toFixed(0) + 'deg');
+            frag.appendChild(el);
+        }
+        for (i = 0; i < (small ? 11 : 20); i++) {
+            el = document.createElement('span');
+            var size = rand(3, 7);
+            el.className = 'rm-pg-dot';
+            el.style.left = rand(1, 99).toFixed(1) + '%';
+            el.style.width = size.toFixed(1) + 'px';
+            el.style.height = size.toFixed(1) + 'px';
+            el.style.setProperty('--rm-dur', rand(10, 20).toFixed(1) + 's');
+            el.style.setProperty('--rm-delay', (-rand(0, 20)).toFixed(1) + 's');
+            el.style.setProperty('--rm-drift', rand(-40, 40).toFixed(0) + 'px');
+            frag.appendChild(el);
+        }
+        host.appendChild(frag);
+    })();
+
+    // NEW: scroll reveal (animation-based, so hover effects keep working)
+    (function () {
+        var targets = document.querySelectorAll('.an-co-card, .an-co-summary-box');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!targets.length || reduce || !('IntersectionObserver' in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('rm-pg-pre');
+                    entry.target.classList.add('rm-pg-in');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        targets.forEach(function (el, i) {
+            el.classList.add('rm-pg-pre');
+            el.style.animationDelay = ((i % 3) * 110) + 'ms';
+            io.observe(el);
+        });
+    })();
+
+    // NEW: sticky mobile place-order bar (triggers the same hidden submit button as the main button)
+    (function () {
+        var bar = document.getElementById('anCoSticky');
+        var dest = document.getElementById('anCoStickyTotal');
+        var src = document.getElementById('checkoutTotal');
+        var main = document.getElementById('checkoutMainContainer');
+        var mainBtn = document.getElementById('placeOrderBtn');
+        var stickyBtn = document.getElementById('anCoStickyBtn');
+        if (!bar || !src || !main) return;
+        document.body.classList.add('an-has-co-sticky');
+
+        var inView = false;
+        function update() {
+            if (dest) dest.textContent = src.textContent;
+            var shown = main.style.display !== 'none';
+            bar.classList.toggle('is-visible', shown && !inView);
+            if (stickyBtn && mainBtn) stickyBtn.disabled = mainBtn.disabled;
+        }
+
+        if (stickyBtn) {
+            stickyBtn.addEventListener('click', function () {
+                var submit = document.getElementById('hiddenFormSubmitBtn');
+                if (submit) submit.click();
+            });
+        }
+
+        if (mainBtn && 'IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { inView = e.isIntersecting; update(); });
+            }, { threshold: 0.2 }).observe(mainBtn);
+        }
+        new MutationObserver(update).observe(src, { childList: true, characterData: true, subtree: true });
+        new MutationObserver(update).observe(main, { attributes: true, attributeFilter: ['style'] });
+        if (mainBtn) new MutationObserver(update).observe(mainBtn, { attributes: true, attributeFilter: ['disabled'] });
+        update();
+    })();
+});
 </script>
 @endpush

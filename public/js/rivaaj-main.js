@@ -1,9 +1,9 @@
 /**
- * Amber's Roots - Dynamic Cart Store (localStorage), Modals, and Navigation
+ * Ambers Roots - Dynamic Cart Store (localStorage), Modals, and Navigation
  */
 
 // ==========================================================================
-// AMBER'S ROOTS CART MANAGER (Dynamic LocalStorage Store)
+// AMBERS ROOTS CART MANAGER (Dynamic LocalStorage Store)
 // ==========================================================================
 window.RivaajCart = {
     STORAGE_KEY: 'rivaaj_mahal_cart_v1',
@@ -19,8 +19,8 @@ window.RivaajCart = {
                     cart.forEach(item => {
                         if (!item || !item.title) return;
                         let cleanTitle = String(item.title)
-                            .replace(/Rivaaj\s*Mahal/gi, "Amber's Roots")
-                            .replace(/\bRivaaj\b/gi, "Amber's Roots")
+                            .replace(/Rivaaj\s*Mahal/gi, "Ambers Roots")
+                            .replace(/\bRivaaj\b/gi, "Ambers Roots")
                             .trim();
 
                         if (cleanTitle !== item.title) {
@@ -60,7 +60,7 @@ window.RivaajCart = {
         // Only on fresh first visit when no storage key exists at all
         const initialCart = [
             {
-                title: "Amber's Roots 100% Herbal Hair Growth Oil",
+                title: "Ambers Roots 100% Herbal Hair Growth Oil",
                 price: 'Rs. 2,450',
                 slug: 'rivaaj-mahal-hair-oil',
                 image: '/assets/product/1000082361.jpg',
@@ -85,8 +85,8 @@ window.RivaajCart = {
 
     addItem: function(item) {
         const cart = this.getCart();
-        const rawTitle = (item && item.title) ? String(item.title) : "Amber's Roots 100% Herbal Hair Growth Oil";
-        const cleanTitle = rawTitle.replace(/Rivaaj\s*Mahal/gi, "Amber's Roots").replace(/\bRivaaj\b/gi, "Amber's Roots").trim();
+        const rawTitle = (item && item.title) ? String(item.title) : "Ambers Roots 100% Herbal Hair Growth Oil";
+        const cleanTitle = rawTitle.replace(/Rivaaj\s*Mahal/gi, "Ambers Roots").replace(/\bRivaaj\b/gi, "Ambers Roots").trim();
         const existing = cart.find(i => i.title.trim().toLowerCase() === cleanTitle.toLowerCase());
         const addQty = parseInt(item.quantity) || 1;
         const defaultImg = cleanTitle.toLowerCase().includes('shampoo') 
@@ -391,8 +391,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const btn = e.target.closest('[data-add-to-cart]');
         if (btn) {
             e.preventDefault();
-            const rawTitle = btn.getAttribute('data-product-title') || "Amber's Roots 100% Herbal Hair Growth Oil";
-            const title = rawTitle.replace(/Rivaaj\s*Mahal/gi, "Amber's Roots").replace(/\bRivaaj\b/gi, "Amber's Roots");
+            const rawTitle = btn.getAttribute('data-product-title') || "Ambers Roots 100% Herbal Hair Growth Oil";
+            const title = rawTitle.replace(/Rivaaj\s*Mahal/gi, "Ambers Roots").replace(/\bRivaaj\b/gi, "Ambers Roots");
             const price = btn.getAttribute('data-product-price') || 'Rs. 2,450';
             const slug = btn.getAttribute('data-product-slug') || 'ambers-roots-hair-oil';
             const icon = btn.getAttribute('data-product-icon') || 'fa-bottle-droplet';
@@ -532,7 +532,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const input = newsletterForm.querySelector('input');
             if (input && input.value) {
-                showToast("Thank you for subscribing to Amber's Roots!");
+                showToast("Thank you for subscribing to Ambers Roots!");
                 input.value = '';
             }
         });

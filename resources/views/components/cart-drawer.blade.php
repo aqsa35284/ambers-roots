@@ -51,14 +51,16 @@
                 <span>Proceed to Checkout (COD)</span>
             </button>
 
-            <!-- Direct WhatsApp Order -->
-            <a href="https://wa.me/{{ $whatsappNumber ?? '923272222180' }}?text={{ urlencode('Hello Amber\'s Roots! I would like to order my selected hair care items with Cash on Delivery.') }}" 
+            <!-- Direct WhatsApp Order (Shown only if configured) -->
+            @if(!empty($whatsappNumber))
+            <a href="https://wa.me/{{ $whatsappNumber }}?text={{ urlencode('Hello Amber\'s Roots! I would like to order my selected hair care items with Cash on Delivery.') }}" 
                target="_blank" 
                class="rm-btn-wa-drawer" 
                style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px; background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: #ffffff; font-weight: 700; border-radius: 9999px; text-decoration: none; font-size: 0.92rem; margin-top: 8px; box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3); transition: transform 0.2s ease;">
                 <i class="fa-brands fa-whatsapp" style="font-size: 1.25rem;"></i>
                 <span>Order via WhatsApp (COD)</span>
             </a>
+            @endif
         </div>
     </div>
 </div>

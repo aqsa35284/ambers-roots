@@ -122,7 +122,7 @@
                         </td>
                         <td>
                             <div style="font-size: 0.82rem; color: #e2e8f0; font-weight: 600;">
-                                {{ $rev->product->title ?? "Amber's Roots Herbal Oil" }}
+                                {{ $rev->product->title ?? "Ambers Roots Herbal Oil" }}
                             </div>
                         </td>
                         <td>

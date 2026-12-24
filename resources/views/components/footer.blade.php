@@ -3,35 +3,47 @@
         <div class="rm-footer-grid">
             <!-- Brand Bio Column -->
             <div class="rm-footer-brand">
-                <a href="{{ url('/') }}" class="rm-logo-link rm-footer-logo-link" aria-label="Amber's Roots Herbal Hair Oil">
+                <a href="{{ url('/') }}" class="rm-logo-link rm-footer-logo-link" aria-label="Ambers Roots Herbal Hair Oil">
                     <img src="{{ asset('assets/Logos/logo-vertical-trimmed.png') }}" 
-                         alt="Amber's Roots Herbal Hair Oil" 
+                         alt="Ambers Roots Herbal Hair Oil" 
                          class="rm-footer-vertical-logo"
                          onerror="this.onerror=null; this.src='{{ asset('assets/Logos/logo-trimmed.png') }}';" />
                 </a>
 
                 <p class="rm-footer-bio">
-                    "Your Hair, Your Confidence." Mazboot, chamakdaar aur sehatmand baal – sirf Amber’s Roots 100% Organic Herbal Hair Oil ke saath. Pure natural formulations designed for authentic hair growth, deep root nourishment, and scalp vitality.
+                    "Jahan se sehat mand baalon ka aaghaz hota hai." Amber's Roots 15 mukhtalif qudrati oils aur 20+ taaqatwar jari botiyon se halki aanch par tayar karda 100% khalis herbal hair oil hai — koi chemical nahi, koi side effect nahi.
                 </p>
 
-                <!-- Social Icons -->
+                <!-- Social Icons (Dynamic: Hidden unless set by Admin in Settings) -->
+                @if(!empty($whatsappNumber) || !empty($socialInstagram) || !empty($socialFacebook) || !empty($socialTiktok) || !empty($socialYoutube))
                 <div class="rm-footer-socials">
-                    <a href="https://wa.me/{{ $whatsappNumber ?? '923272222180' }}" target="_blank" class="rm-social-btn" title="WhatsApp">
+                    @if(!empty($whatsappNumber))
+                    <a href="https://wa.me/{{ $whatsappNumber }}" target="_blank" class="rm-social-btn" title="WhatsApp" rel="noopener">
                         <i class="fa-brands fa-whatsapp"></i>
                     </a>
-                    <a href="https://instagram.com" target="_blank" class="rm-social-btn" title="Instagram">
+                    @endif
+                    @if(!empty($socialInstagram))
+                    <a href="{{ $socialInstagram }}" target="_blank" class="rm-social-btn" title="Instagram" rel="noopener">
                         <i class="fa-brands fa-instagram"></i>
                     </a>
-                    <a href="https://facebook.com" target="_blank" class="rm-social-btn" title="Facebook">
+                    @endif
+                    @if(!empty($socialFacebook))
+                    <a href="{{ $socialFacebook }}" target="_blank" class="rm-social-btn" title="Facebook" rel="noopener">
                         <i class="fa-brands fa-facebook-f"></i>
                     </a>
-                    <a href="https://tiktok.com" target="_blank" class="rm-social-btn" title="TikTok">
+                    @endif
+                    @if(!empty($socialTiktok))
+                    <a href="{{ $socialTiktok }}" target="_blank" class="rm-social-btn" title="TikTok" rel="noopener">
                         <i class="fa-brands fa-tiktok"></i>
                     </a>
-                    <a href="https://youtube.com" target="_blank" class="rm-social-btn" title="YouTube">
+                    @endif
+                    @if(!empty($socialYoutube))
+                    <a href="{{ $socialYoutube }}" target="_blank" class="rm-social-btn" title="YouTube" rel="noopener">
                         <i class="fa-brands fa-youtube"></i>
                     </a>
+                    @endif
                 </div>
+                @endif
             </div>
 
             <!-- Quick Links Column -->
@@ -87,36 +99,48 @@
             <!-- Contact & Newsletter -->
             <div>
                 <h4 class="rm-footer-col-title">Get in Touch</h4>
+                @if(!empty($storeAddress) || !empty($storePhone) || !empty($whatsappNumber) || !empty($storeEmail))
                 <div class="rm-footer-contact-list">
+                    @if(!empty($storeAddress))
                     <div class="rm-contact-item">
                         <div class="rm-contact-icon">
                             <i class="fa-solid fa-location-dot"></i>
                         </div>
                         <div>
-                            <strong>Location:</strong> {{ $storeAddress ?? 'Big City Plaza Laboratory' }}
+                            <strong>Location:</strong> {{ $storeAddress }}
                         </div>
                     </div>
+                    @endif
+                    @if(!empty($storePhone) || !empty($whatsappNumber))
                     <div class="rm-contact-item">
                         <div class="rm-contact-icon">
                             <i class="fa-solid fa-phone"></i>
                         </div>
                         <div>
-                            <strong>Helpline:</strong> <a href="tel:{{ $whatsappNumber ?? '923272222180' }}" style="color: #e2e8f0;">{{ $storePhone ?? '+92 327 2222180' }}</a>
+                            <strong>Helpline:</strong> <a href="tel:{{ $storePhone ?: $whatsappNumber }}" style="color: #e2e8f0;">{{ $storePhone ?: ('+' . $whatsappNumber) }}</a>
                         </div>
                     </div>
+                    @endif
+                    @if(!empty($storeEmail))
                     <div class="rm-contact-item">
                         <div class="rm-contact-icon">
                             <i class="fa-solid fa-envelope"></i>
                         </div>
                         <div>
-                            <strong>Email:</strong> <a href="mailto:{{ $storeEmail ?? 'info@ambersroots.com' }}" style="color: #e2e8f0;">{{ $storeEmail ?? 'info@ambersroots.com' }}</a>
+                            <strong>Email:</strong> <a href="mailto:{{ $storeEmail }}" style="color: #e2e8f0;">{{ $storeEmail }}</a>
                         </div>
                     </div>
+                    @endif
                 </div>
+                @else
+                <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.5; margin-bottom: 16px;">
+                    Koi sawal ho ya baalon ke mutaliq mashwara chahiye? Hamare <a href="{{ url('/contact') }}" style="color: var(--theme-gold-light, #fae092); text-decoration: underline;">Contact Page</a> ke zariye raabta karein.
+                </p>
+                @endif
 
                 <!-- Newsletter -->
                 <p class="rm-newsletter-desc">
-                    Subscribe to get special discounts, hair care advice & new launch updates!
+                    Khaas discounts, qudrati hair care tips aur naye offers ki updates hasil karein!
                 </p>
                 <form class="rm-newsletter-form">
                     <input type="email" class="rm-newsletter-input" placeholder="Your email address..." required>
@@ -128,9 +152,18 @@
         </div>
 
         <!-- Footer Bottom Bar -->
-        <div class="rm-footer-bottom" style="justify-content: center; text-align: center;">
-            <div>
-                &copy; {{ date('Y') }} <strong>{{ $storeName ?? "Amber's Roots" }}</strong>. All rights reserved. Pure Herbs, Pure Results.
+        <div class="rm-footer-bottom" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; padding-bottom: 30px;">
+            <div style="color: #9ca3af; font-size: 0.8125rem;">
+                &copy; {{ date('Y') }} <strong>{{ $storeName ?? "Amber's Roots" }}</strong>. All rights reserved. Jahan Se Sehat Mand Baalon Ka Aaghaz Hota Hai.
+            </div>
+            <div class="rm-footer-credits" style="color: #94a3b8; font-size: 0.8125rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
+                <span>Prepared &amp; Deployed by</span>
+                <a href="https://www.pacsal.dev/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; color: #dfc285; font-weight: 600; text-decoration: none; padding: 2px 10px; background: rgba(223, 194, 133, 0.08); border: 1px solid rgba(223, 194, 133, 0.25); border-radius: 9999px; transition: all 0.2s;" onmouseover="this.style.borderColor='#f59e0b'; this.style.color='#f59e0b'; this.style.background='rgba(245, 158, 11, 0.15)';" onmouseout="this.style.borderColor='rgba(223, 194, 133, 0.25)'; this.style.color='#dfc285'; this.style.background='rgba(223, 194, 133, 0.08)';">
+                    <img src="{{ asset('assets/Logos/pacsal-logo.png') }}?v=1.1" 
+                         alt="PACSAL" 
+                         style="width: 18px; height: 18px; object-fit: contain; display: inline-block; vertical-align: middle;" />
+                    <span>PACSAL</span>
+                </a>
             </div>
         </div>
     </div>

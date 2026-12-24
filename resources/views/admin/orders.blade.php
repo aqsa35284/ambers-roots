@@ -126,7 +126,7 @@
                         } else {
                             $waPhone = $cleanPhone;
                         }
-                        $waChatMsg = rawurlencode("Assalam-o-Alaikum {$order->customer_name}! This is Amber's Roots Official Store regarding your Order #{$order->order_number} for Rs. " . number_format($order->total) . ". We are preparing your parcel for dispatch.");
+                        $waChatMsg = rawurlencode("Hello {$order->customer_name}! This is Ambers Roots Official Store regarding your Order #{$order->order_number} for Rs. " . number_format($order->total) . ". We are preparing your parcel for dispatch.");
                     @endphp
                     <tr>
                         <td>
@@ -146,13 +146,13 @@
                             @if(is_array($order->items))
                                 @foreach($order->items as $item)
                                     <div style="font-size: 0.8rem; color: #e2e8f0; margin-bottom: 2px;">
-                                        &bull; {{ $item['title'] ?? "Amber's Roots Hair Oil" }} 
+                                        &bull; {{ $item['title'] ?? "Ambers Roots Hair Oil" }} 
                                         <span style="color: var(--db-gold); font-weight: 700;">x{{ $item['qty'] ?? 1 }}</span>
                                     </div>
                                 @endforeach
                             @else
                                 <div style="font-size: 0.8rem; color: #e2e8f0;">
-                                    &bull; Amber's Roots 100% Herbal Hair Oil <span style="color: var(--db-gold); font-weight: 700;">x1</span>
+                                    &bull; Ambers Roots 100% Herbal Hair Oil <span style="color: var(--db-gold); font-weight: 700;">x1</span>
                                 </div>
                             @endif
                         </td>

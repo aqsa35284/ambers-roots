@@ -627,6 +627,12 @@ class AdminDashboardController extends Controller
     {
         $product = Product::findOrFail($id);
         $product->discount_active = !$product->discount_active;
+
+        // If turning ON and date was expired in past, clear expired date so it activates immediately
+        if ($product->discount_active && $product->discount_expires_at && $product->discount_expires_at->isPast()) {
+            $product->discount_expires_at = null;
+        }
+
         $product->save();
 
         $statusStr = $product->discount_active ? 'ACTIVE (ON)' : 'PAUSED (OFF)';
@@ -773,19 +779,32 @@ class AdminDashboardController extends Controller
         $discountPercent = (int)$validated['discount_percent'];
         $product->discount_percent = $discountPercent;
         $product->discount = $discountPercent > 0 ? "{$discountPercent}% OFF" : null;
-        $product->discount_active = $request->has('discount_active') || $discountPercent > 0;
-        $product->discount_expires_at = $validated['discount_expires_at'] ?? null;
+
+        // Strictly respect user input: if checkbox unchecked OR discount is 0%, turn OFF
+        $isActive = $request->boolean('discount_active') && $discountPercent > 0;
+        $product->discount_active = $isActive;
+
+        // Expiry date (nullable)
+        $product->discount_expires_at = !empty($validated['discount_expires_at']) ? $validated['discount_expires_at'] : null;
+
+        // If turning ON and date was expired in the past, clear date so it activates cleanly
+        if ($product->discount_active && $product->discount_expires_at && $product->discount_expires_at->isPast()) {
+            $product->discount_expires_at = null;
+        }
+
         $product->save();
+
+        $statusStr = $product->discount_active ? 'ACTIVE (ON)' : 'PAUSED (OFF)';
 
         ActivityLog::create([
             'user_id' => Auth::id(),
             'user_name' => Auth::user()->name,
             'action' => 'discount_updated',
-            'details' => "Updated discount on '{$product->title}' to {$discountPercent}% OFF (Active: " . ($product->discount_active ? 'ON' : 'OFF') . ").",
+            'details' => "Updated discount on '{$product->title}' to {$discountPercent}% OFF (Active: {$statusStr}).",
             'ip_address' => $request->ip(),
         ]);
 
-        return back()->with('success', "Discount for '{$product->title}' set to {$discountPercent}% OFF successfully!");
+        return back()->with('success', "Discount for '{$product->title}' set to {$discountPercent}% OFF successfully (Status: {$statusStr})!");
     }
 
     /**
@@ -874,7 +893,7 @@ class AdminDashboardController extends Controller
      */
     public function whatsappSettings(): View
     {
-        $whatsappNumber = \App\Models\Setting::get('whatsapp_number', '923272222180');
+        $whatsappNumber = \App\Models\Setting::get('whatsapp_number', '');
         $whatsappTemplate = \App\Models\Setting::get('whatsapp_template', '');
         $whatsappAutoOpen = \App\Models\Setting::get('whatsapp_auto_open', '1');
 
@@ -887,17 +906,18 @@ class AdminDashboardController extends Controller
     public function updateWhatsappSettings(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'whatsapp_number' => ['required', 'string', 'max:30'],
+            'whatsapp_number' => ['nullable', 'string', 'max:30'],
             'whatsapp_template' => ['nullable', 'string', 'max:2000'],
             'whatsapp_auto_open' => ['nullable'],
         ]);
 
-        $cleanWa = preg_replace('/[^0-9]/', '', $validated['whatsapp_number']);
-        if (str_starts_with($cleanWa, '0')) {
+        $rawWa = (string)($validated['whatsapp_number'] ?? '');
+        $cleanWa = preg_replace('/[^0-9]/', '', $rawWa);
+        if ($cleanWa && str_starts_with($cleanWa, '0')) {
             $cleanWa = '92' . substr($cleanWa, 1);
         }
 
-        \App\Models\Setting::set('whatsapp_number', $cleanWa ?: '923272222180', 'whatsapp');
+        \App\Models\Setting::set('whatsapp_number', $cleanWa ?: '', 'whatsapp');
         \App\Models\Setting::set('whatsapp_template', $validated['whatsapp_template'] ?? '', 'whatsapp');
         \App\Models\Setting::set('whatsapp_auto_open', $request->has('whatsapp_auto_open') ? '1' : '0', 'whatsapp');
 
@@ -918,12 +938,31 @@ class AdminDashboardController extends Controller
     public function websiteSettings(): View
     {
         $storeName = \App\Models\Setting::get('store_name', "Amber's Roots");
-        $storeTagline = \App\Models\Setting::get('store_tagline', 'Pure Herbs, Pure Results');
-        $storePhone = \App\Models\Setting::get('store_phone', '+92 327 2222180');
-        $storeEmail = \App\Models\Setting::get('store_email', 'info@ambersroots.com');
-        $storeAddress = \App\Models\Setting::get('store_address', 'Big City Plaza Laboratory');
-        $announcementText = \App\Models\Setting::get('announcement_text', 'Trusted by 50,000+ happy customers across Pakistan • 4.9★ rating • Free Doorstep Express Delivery');
+        $storeTagline = \App\Models\Setting::get('store_tagline', 'Jahan Se Sehat Mand Baalon Ka Aaghaz Hota Hai');
+        $storePhone = \App\Models\Setting::get('store_phone', '');
+        $storeEmail = \App\Models\Setting::get('store_email', '');
+        $storeAddress = \App\Models\Setting::get('store_address', '');
+        $announcementText = \App\Models\Setting::get('announcement_text', '15 Oils & 20+ Jari Botiyan • 100% Khalis Herbal Hair Oil • Poore Pakistan Mein Free COD');
         $freeShippingMin = \App\Models\Setting::get('free_shipping_min', '0');
+
+        // Social Media Links (Dynamic - hidden if empty)
+        $socialInstagram = \App\Models\Setting::get('social_instagram', '');
+        $socialFacebook = \App\Models\Setting::get('social_facebook', '');
+        $socialTiktok = \App\Models\Setting::get('social_tiktok', '');
+        $socialYoutube = \App\Models\Setting::get('social_youtube', '');
+
+        // Dynamic Brand Theme & Color Scheme
+        $themePreset = \App\Models\Setting::get('theme_preset', 'royal_emerald');
+        $themePrimaryGold = \App\Models\Setting::get('theme_primary_gold', '#c9931b');
+        $themeGoldLight = \App\Models\Setting::get('theme_gold_light', '#fae092');
+        $themeGoldDark = \App\Models\Setting::get('theme_gold_dark', '#8c5e03');
+        $themeBotanicalDeep = \App\Models\Setting::get('theme_botanical_deep', '#062112');
+        $themeBotanicalDark = \App\Models\Setting::get('theme_botanical_dark', '#0a331a');
+        $themeDarkSurface = \App\Models\Setting::get('theme_dark_surface', '#0f4423');
+        $themeCreamBg = \App\Models\Setting::get('theme_cream_bg', '#fbf9f4');
+        $themeLeafAccent = \App\Models\Setting::get('theme_leaf_accent', '#2d6a4f');
+        $themeAnnouncementBg = \App\Models\Setting::get('theme_announcement_bg', '#062112');
+        $themeAnnouncementText = \App\Models\Setting::get('theme_announcement_text', '#fae092');
 
         return view('admin.settings.website', compact(
             'storeName',
@@ -931,13 +970,28 @@ class AdminDashboardController extends Controller
             'storePhone',
             'storeEmail',
             'storeAddress',
+            'socialInstagram',
+            'socialFacebook',
+            'socialTiktok',
+            'socialYoutube',
             'announcementText',
-            'freeShippingMin'
+            'freeShippingMin',
+            'themePreset',
+            'themePrimaryGold',
+            'themeGoldLight',
+            'themeGoldDark',
+            'themeBotanicalDeep',
+            'themeBotanicalDark',
+            'themeDarkSurface',
+            'themeCreamBg',
+            'themeLeafAccent',
+            'themeAnnouncementBg',
+            'themeAnnouncementText'
         ));
     }
 
     /**
-     * Update Website General Settings.
+     * Update Website General Settings & Theme Color Scheme.
      */
     public function updateWebsiteSettings(Request $request): RedirectResponse
     {
@@ -947,27 +1001,63 @@ class AdminDashboardController extends Controller
             'store_phone' => ['nullable', 'string', 'max:50'],
             'store_email' => ['nullable', 'email', 'max:255'],
             'store_address' => ['nullable', 'string', 'max:500'],
+            'social_instagram' => ['nullable', 'string', 'max:255'],
+            'social_facebook' => ['nullable', 'string', 'max:255'],
+            'social_tiktok' => ['nullable', 'string', 'max:255'],
+            'social_youtube' => ['nullable', 'string', 'max:255'],
             'announcement_text' => ['nullable', 'string', 'max:500'],
             'free_shipping_min' => ['nullable', 'numeric', 'min:0'],
+
+            // Dynamic Theme Controls
+            'theme_preset' => ['nullable', 'string', 'max:50'],
+            'theme_primary_gold' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{3,8}$/'],
+            'theme_gold_light' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{3,8}$/'],
+            'theme_gold_dark' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{3,8}$/'],
+            'theme_botanical_deep' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{3,8}$/'],
+            'theme_botanical_dark' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{3,8}$/'],
+            'theme_dark_surface' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{3,8}$/'],
+            'theme_cream_bg' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{3,8}$/'],
+            'theme_leaf_accent' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{3,8}$/'],
+            'theme_announcement_bg' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{3,8}$/'],
+            'theme_announcement_text' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{3,8}$/'],
         ]);
 
         \App\Models\Setting::set('store_name', $validated['store_name'], 'website');
         \App\Models\Setting::set('store_tagline', $validated['store_tagline'] ?? '', 'website');
         \App\Models\Setting::set('store_phone', $validated['store_phone'] ?? '', 'website');
         \App\Models\Setting::set('store_email', $validated['store_email'] ?? '', 'website');
-        \App\Models\Setting::set('store_address', $validated['store_address'] ?? 'Big City Plaza Laboratory', 'website');
+        \App\Models\Setting::set('store_address', $validated['store_address'] ?? '', 'website');
+        \App\Models\Setting::set('social_instagram', $validated['social_instagram'] ?? '', 'website');
+        \App\Models\Setting::set('social_facebook', $validated['social_facebook'] ?? '', 'website');
+        \App\Models\Setting::set('social_tiktok', $validated['social_tiktok'] ?? '', 'website');
+        \App\Models\Setting::set('social_youtube', $validated['social_youtube'] ?? '', 'website');
         \App\Models\Setting::set('announcement_text', $validated['announcement_text'] ?? '', 'website');
         \App\Models\Setting::set('free_shipping_min', $validated['free_shipping_min'] ?? '0', 'website');
+
+        // Save Theme Settings if provided
+        if ($request->has('theme_primary_gold') || $request->has('theme_preset')) {
+            \App\Models\Setting::set('theme_preset', $validated['theme_preset'] ?? 'royal_emerald', 'theme');
+            \App\Models\Setting::set('theme_primary_gold', $validated['theme_primary_gold'] ?? '#c9931b', 'theme');
+            \App\Models\Setting::set('theme_gold_light', $validated['theme_gold_light'] ?? '#fae092', 'theme');
+            \App\Models\Setting::set('theme_gold_dark', $validated['theme_gold_dark'] ?? '#8c5e03', 'theme');
+            \App\Models\Setting::set('theme_botanical_deep', $validated['theme_botanical_deep'] ?? '#062112', 'theme');
+            \App\Models\Setting::set('theme_botanical_dark', $validated['theme_botanical_dark'] ?? '#0a331a', 'theme');
+            \App\Models\Setting::set('theme_dark_surface', $validated['theme_dark_surface'] ?? '#0f4423', 'theme');
+            \App\Models\Setting::set('theme_cream_bg', $validated['theme_cream_bg'] ?? '#fbf9f4', 'theme');
+            \App\Models\Setting::set('theme_leaf_accent', $validated['theme_leaf_accent'] ?? '#2d6a4f', 'theme');
+            \App\Models\Setting::set('theme_announcement_bg', $validated['theme_announcement_bg'] ?? '#062112', 'theme');
+            \App\Models\Setting::set('theme_announcement_text', $validated['theme_announcement_text'] ?? '#fae092', 'theme');
+        }
 
         ActivityLog::create([
             'user_id' => Auth::id(),
             'user_name' => Auth::user()->name,
             'action' => 'website_settings_updated',
-            'details' => "Updated website general settings & store address.",
+            'details' => "Updated website general settings & dynamic theme colors.",
             'ip_address' => $request->ip(),
         ]);
 
-        return back()->with('success', "Website settings updated successfully!");
+        return back()->with('success', "Website settings and theme color scheme updated successfully!");
     }
 
     /**
