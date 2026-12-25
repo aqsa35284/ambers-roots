@@ -58,8 +58,8 @@
     <form method="GET" action="{{ route('admin.tickets') }}" style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: 0;">
         <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; flex: 1; min-width: 280px;">
             <div style="position: relative; flex: 1; min-width: 220px;">
-                <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--db-text-dim); font-size: 0.85rem;"></i>
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Search customer, phone, email, ticket #..." class="filter-input" style="width: 100%; padding-left: 36px; height: 40px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(223, 194, 133, 0.2); border-radius: 8px; color: #fff; font-size: 0.84rem;">
+                <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--db-text-dim); font-size: 0.85rem; pointer-events: none;"></i>
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Search customer, phone, email, ticket #..." class="filter-input has-icon" style="width: 100%; height: 40px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(223, 194, 133, 0.2); border-radius: 8px; color: #fff; font-size: 0.84rem;">
             </div>
 
             <select name="status" class="filter-select" style="height: 40px; background: #131722; border: 1px solid rgba(223, 194, 133, 0.2); border-radius: 8px; color: #fff; padding: 0 14px; font-size: 0.84rem;">
@@ -154,12 +154,12 @@
                         </td>
 
                         <!-- Message -->
-                        <td style="max-width: 320px;">
-                            <div style="font-size: 0.82rem; color: #e2e8f0; line-height: 1.45; background: rgba(255, 255, 255, 0.02); padding: 8px 12px; border-radius: 8px; border-left: 2px solid var(--db-gold);">
+                        <td style="width: 280px; max-width: 280px; overflow-wrap: anywhere; word-break: break-word; white-space: normal;">
+                            <div style="font-size: 0.82rem; color: #e2e8f0; line-height: 1.45; background: rgba(255, 255, 255, 0.02); padding: 8px 12px; border-radius: 8px; border-left: 2px solid var(--db-gold); overflow-wrap: anywhere; word-break: break-word; white-space: normal;">
                                 "{{ $t->message }}"
                             </div>
                             @if($t->resolution_notes)
-                                <div style="font-size: 0.72rem; color: #34d399; margin-top: 6px; background: rgba(16, 185, 129, 0.08); padding: 5px 8px; border-radius: 6px; border: 1px solid rgba(16, 185, 129, 0.2);">
+                                <div style="font-size: 0.72rem; color: #34d399; margin-top: 6px; background: rgba(16, 185, 129, 0.08); padding: 5px 8px; border-radius: 6px; border: 1px solid rgba(16, 185, 129, 0.2); overflow-wrap: anywhere; word-break: break-word; white-space: normal;">
                                     <strong><i class="fa-solid fa-circle-check"></i> Resolution Note:</strong> {{ $t->resolution_notes }}
                                 </div>
                             @endif
@@ -200,7 +200,7 @@
                         </td>
 
                         <!-- Action Buttons -->
-                        <td style="text-align: right;">
+                        <td style="text-align: right; white-space: nowrap;">
                             @php
                                 $cleanPhone = preg_replace('/[^0-9]/', '', $t->customer_phone);
                                 if (str_starts_with($cleanPhone, '0')) {

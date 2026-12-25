@@ -55,12 +55,12 @@
                             <div style="font-size: 0.85rem; font-weight: 600; color: #fff;">{{ $t->subject }}</div>
                             <div style="font-size: 0.72rem; color: var(--db-gold);">{{ $t->product_related ?? 'General Store' }}</div>
                         </td>
-                        <td style="max-width: 260px;">
-                            <div style="font-size: 0.82rem; color: #cbd5e1; line-height: 1.4;">
+                        <td style="max-width: 260px; overflow-wrap: anywhere; word-break: break-word; white-space: normal;">
+                            <div style="font-size: 0.82rem; color: #cbd5e1; line-height: 1.4; overflow-wrap: anywhere; word-break: break-word; white-space: normal;">
                                 "{{ $t->message }}"
                             </div>
                             @if($t->resolution_notes)
-                                <div style="font-size: 0.72rem; color: #34d399; margin-top: 4px; background: rgba(16, 185, 129, 0.08); padding: 4px 8px; border-radius: 4px;">
+                                <div style="font-size: 0.72rem; color: #34d399; margin-top: 4px; background: rgba(16, 185, 129, 0.08); padding: 4px 8px; border-radius: 4px; overflow-wrap: anywhere; word-break: break-word; white-space: normal;">
                                     <strong>Resolution:</strong> {{ $t->resolution_notes }}
                                 </div>
                             @endif

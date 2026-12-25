@@ -137,8 +137,8 @@
                                 <span style="color: #fff; font-weight: 700; margin-left: 4px;">{{ $rev->rating }}.0</span>
                             </div>
                         </td>
-                        <td style="max-width: 320px;">
-                            <div style="font-size: 0.83rem; color: #cbd5e1; line-height: 1.5;">
+                        <td style="max-width: 320px; overflow-wrap: anywhere; word-break: break-word; white-space: normal;">
+                            <div style="font-size: 0.83rem; color: #cbd5e1; line-height: 1.5; overflow-wrap: anywhere; word-break: break-word; white-space: normal;">
                                 "{{ $rev->review_text }}"
                             </div>
                         </td>

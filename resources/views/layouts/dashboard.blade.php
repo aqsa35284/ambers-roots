@@ -151,12 +151,12 @@
             <!-- Sidebar User Profile Footer -->
             <div class="sidebar-footer">
                 <div class="user-mini-card">
-                    <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(201, 147, 27, 0.15); border: 1.5px solid var(--db-gold); display: flex; align-items: center; justify-content: center; color: var(--db-gold); font-size: 0.95rem; flex-shrink: 0;">
+                    <div style="width: 32px; height: 32px; border-radius: 50%; background: rgba(201, 147, 27, 0.15); border: 1.5px solid var(--db-gold); display: flex; align-items: center; justify-content: center; color: var(--db-gold); font-size: 0.85rem; flex-shrink: 0;">
                         <i class="fa-solid fa-user-shield"></i>
                     </div>
-                    <div class="user-mini-info">
-                        <div class="user-mini-name" style="font-weight: 700; color: #fff;">{{ $currentUser->name ?? "Ambers Roots Administrator" }}</div>
-                        <div class="user-mini-role" style="font-size: 0.72rem; color: #34d399;"><i class="fa-solid fa-circle" style="font-size: 0.5rem;"></i> {{ $currentUser->email ?? "admin@ambersroots.com" }}</div>
+                    <div class="user-mini-info" style="min-width: 0; overflow: hidden;">
+                        <div class="user-mini-name" style="font-weight: 700; color: #fff; font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ $currentUser->name ?? "Ambers Roots Administrator" }}</div>
+                        <div class="user-mini-role" style="font-size: 0.68rem; color: #34d399; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><i class="fa-solid fa-circle" style="font-size: 0.45rem;"></i> {{ $currentUser->email ?? "admin@ambersroots.com" }}</div>
                     </div>
                 </div>
             </div>

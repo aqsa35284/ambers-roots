@@ -70,7 +70,7 @@
                     <th>Total Spent (PKR)</th>
                     <th>Last Order Date</th>
                     <th>Customer Type</th>
-                    <th style="text-align: right;">Contact</th>
+                    <th style="text-align: right;">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -128,10 +128,21 @@
                                 </span>
                             @endif
                         </td>
-                        <td style="text-align: right;">
-                            <a href="https://wa.me/{{ $waPhone }}?text={{ rawurlencode("Hello {$c->customer_name}! This is Ambers Roots Official Store. Thank you for shopping with us.") }}" target="_blank" class="btn-db btn-db-outline" style="color: #25d366; border-color: rgba(37, 211, 102, 0.4); padding: 5px 12px; font-size: 0.78rem;">
-                                <i class="fa-brands fa-whatsapp"></i> Chat
-                            </a>
+                        <td style="text-align: right; white-space: nowrap;">
+                            <div style="display: inline-flex; gap: 6px; align-items: center;">
+                                <a href="https://wa.me/{{ $waPhone }}?text={{ rawurlencode("Hello {$c->customer_name}! This is Ambers Roots Official Store. Thank you for shopping with us.") }}" target="_blank" class="btn-db btn-db-outline" style="color: #25d366; border-color: rgba(37, 211, 102, 0.4); padding: 5px 12px; font-size: 0.78rem;">
+                                    <i class="fa-brands fa-whatsapp"></i> Chat
+                                </a>
+
+                                <form action="{{ route('admin.customers.delete') }}" method="POST" style="margin: 0;" onsubmit="return confirm('Are you sure you want to delete customer {{ addslashes($c->customer_name) }} ({{ $c->customer_phone }}) and all {{ $c->total_orders }} associated order record(s)?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <input type="hidden" name="customer_phone" value="{{ $c->customer_phone }}">
+                                    <button type="submit" class="btn-db" style="background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 6px 8px; font-size: 0.78rem;" title="Delete Customer & Order History">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @empty

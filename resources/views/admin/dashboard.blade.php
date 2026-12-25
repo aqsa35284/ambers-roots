@@ -346,8 +346,8 @@
                             <div style="font-size: 0.84rem; font-weight: 600; color: #fff;">{{ $t->subject }}</div>
                             <div style="font-size: 0.72rem; color: var(--db-gold);">{{ $t->product_related ?? 'General Care' }}</div>
                         </td>
-                        <td style="max-width: 280px;">
-                            <div style="font-size: 0.82rem; color: #cbd5e1; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                        <td style="max-width: 280px; overflow-wrap: anywhere; word-break: break-word; white-space: normal;">
+                            <div style="font-size: 0.82rem; color: #cbd5e1; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; word-break: break-word;">
                                 "{{ $t->message }}"
                             </div>
                         </td>

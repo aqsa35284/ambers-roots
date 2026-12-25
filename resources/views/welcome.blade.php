@@ -136,17 +136,6 @@
                          class="rm-hero-bottle-img rm-hero-bottle-float"
                          onerror="this.onerror=null; this.src='{{ asset('images/products/hair-oil.jpg') }}';" />
                 </div>
-
-                <!-- Floating Bottom Trust Pill -->
-                <div class="rm-hero-floating-badge">
-                    <div class="rm-hero-badge-icon">
-                        <i class="fa-solid fa-shield-heart text-emerald"></i>
-                    </div>
-                    <div>
-                        <div style="font-size: 0.85rem; font-weight: 700; color: #0f172a;">100% Qudrati &bull; 200ml Glass Bottle</div>
-                        <div style="font-size: 0.74rem; color: #64748b;">Koi Chemical Nahi &bull; Open Parcel Check Allowed</div>
-                    </div>
-                </div>
             </div>
         </div>
     </div>

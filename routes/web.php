@@ -209,6 +209,7 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
 
     // Customers Directory
     Route::get('/customers', [\App\Http\Controllers\AdminDashboardController::class, 'customers'])->name('customers');
+    Route::delete('/customers', [\App\Http\Controllers\AdminDashboardController::class, 'deleteCustomer'])->name('customers.delete');
     
     // Customer Reviews Moderation
     Route::get('/reviews', [\App\Http\Controllers\AdminDashboardController::class, 'reviews'])->name('reviews');

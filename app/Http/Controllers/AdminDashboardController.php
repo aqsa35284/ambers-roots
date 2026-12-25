@@ -873,10 +873,10 @@ class AdminDashboardController extends Controller
         $search = trim((string)$request->query('q', ''));
 
         $query = Order::select(
-            'customer_name',
             'customer_phone',
-            'city',
-            'shipping_address',
+            DB::raw('MAX(customer_name) as customer_name'),
+            DB::raw('MAX(city) as city'),
+            DB::raw('MAX(shipping_address) as shipping_address'),
             DB::raw('COUNT(*) as total_orders'),
             DB::raw('SUM(total) as total_spent'),
             DB::raw('MAX(created_at) as last_ordered_at')
@@ -899,6 +899,35 @@ class AdminDashboardController extends Controller
             ->count();
 
         return view('admin.customers', compact('customers', 'totalCustomersCount', 'repeatCustomersCount', 'search'));
+    }
+
+    /**
+     * Delete a customer and their associated order records.
+     */
+    public function deleteCustomer(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'customer_phone' => ['required', 'string', 'max:50'],
+        ]);
+
+        $phone = $validated['customer_phone'];
+        $customerQuery = Order::where('customer_phone', $phone);
+        $customerName = (clone $customerQuery)->value('customer_name') ?? 'Unknown';
+        $deletedCount = $customerQuery->delete();
+
+        if ($deletedCount === 0) {
+            return back()->with('error', 'Customer record not found.');
+        }
+
+        ActivityLog::create([
+            'user_id' => Auth::id(),
+            'user_name' => Auth::user()->name,
+            'action' => 'customer_deleted',
+            'details' => "Deleted customer '{$customerName}' ({$phone}) and {$deletedCount} order record(s).",
+            'ip_address' => $request->ip(),
+        ]);
+
+        return back()->with('success', "Customer '{$customerName}' ({$phone}) and {$deletedCount} order record(s) deleted successfully.");
     }
 
     /**
