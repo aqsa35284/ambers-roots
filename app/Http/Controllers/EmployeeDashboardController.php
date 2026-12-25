@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\OrderDeliveredMail;
 use App\Models\User;
 use App\Models\Order;
 use App\Models\SupportTicket;
 use App\Models\ActivityLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class EmployeeDashboardController extends Controller
 {
@@ -47,7 +50,18 @@ class EmployeeDashboardController extends Controller
             $validated['assigned_employee_id'] = $employee->id;
         }
 
+        $oldStatus = $order->status;
         $order->update($validated);
+
+        $emailNote = '';
+        if ($oldStatus !== 'Delivered' && $order->status === 'Delivered' && !empty($order->customer_email)) {
+            try {
+                Mail::to($order->customer_email)->send(new OrderDeliveredMail($order));
+                $emailNote = " (Delivery confirmation email sent to {$order->customer_email})";
+            } catch (\Throwable $e) {
+                Log::warning("Order delivery email failed for #{$order->order_number}: " . $e->getMessage());
+            }
+        }
 
         ActivityLog::create([
             'user_id' => $employee->id,
@@ -57,7 +71,7 @@ class EmployeeDashboardController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        return back()->with('success', "Order #{$order->order_number} updated to {$order->status} successfully!");
+        return back()->with('success', "Order #{$order->order_number} updated to {$order->status} successfully!{$emailNote}");
     }
 
     /**

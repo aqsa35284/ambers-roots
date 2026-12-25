@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\OrderDeliveredMail;
 use App\Models\ActivityLog;
 use App\Models\Order;
 use App\Models\Product;
@@ -13,6 +14,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -274,6 +277,16 @@ class AdminDashboardController extends Controller
         $oldStatus = $order->status;
         $order->update($validated);
 
+        $emailNote = '';
+        if ($oldStatus !== 'Delivered' && $order->status === 'Delivered' && !empty($order->customer_email)) {
+            try {
+                Mail::to($order->customer_email)->send(new OrderDeliveredMail($order));
+                $emailNote = " (Delivery confirmation email sent to {$order->customer_email})";
+            } catch (\Throwable $e) {
+                Log::warning("Order delivery email failed for #{$order->order_number}: " . $e->getMessage());
+            }
+        }
+
         ActivityLog::create([
             'user_id' => Auth::id(),
             'user_name' => Auth::user()->name,
@@ -282,7 +295,7 @@ class AdminDashboardController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        return back()->with('success', "Order #{$order->order_number} status updated to '{$order->status}' successfully!");
+        return back()->with('success', "Order #{$order->order_number} status updated to '{$order->status}' successfully!{$emailNote}");
     }
 
     /**

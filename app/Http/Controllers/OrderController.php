@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\OrderConfirmedMail;
 use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
 class OrderController extends Controller
@@ -160,6 +163,17 @@ class OrderController extends Controller
             'notes' => $notes ?: null,
         ]);
 
+        // Send order confirmation email when customer provided an email address
+        $emailSent = false;
+        if (!empty($order->customer_email)) {
+            try {
+                Mail::to($order->customer_email)->send(new OrderConfirmedMail($order));
+                $emailSent = true;
+            } catch (\Throwable $e) {
+                Log::warning("Order confirmation email failed for #{$order->order_number}: " . $e->getMessage());
+            }
+        }
+
         // Construct formatted WhatsApp message
         $itemsText = '';
         foreach ($items as $it) {
@@ -202,6 +216,8 @@ class OrderController extends Controller
             'total_formatted' => 'Rs. ' . number_format($order->total),
             'customer_name' => $order->customer_name,
             'customer_phone' => $order->customer_phone,
+            'customer_email' => $order->customer_email,
+            'email_sent' => $emailSent,
             'shipping_address' => $order->shipping_address,
             'city' => $order->city,
             'items' => $items,

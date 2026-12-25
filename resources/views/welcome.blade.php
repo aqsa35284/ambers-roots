@@ -618,23 +618,28 @@
             <!-- Customer Details Fields -->
             <div style="margin-bottom: 10px;">
                 <label class="rm-form-label" for="qCustName">Full Name *</label>
-                <input type="text" id="qCustName" class="rm-form-input" placeholder="e.g. Fatima Zahra" required>
+                <input type="text" id="qCustName" name="customer_name" autocomplete="name" class="rm-form-input" placeholder="e.g. Fatima Zahra" required>
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
                 <div>
                     <label class="rm-form-label" for="qCustPhone">Mobile Number *</label>
-                    <input type="tel" id="qCustPhone" class="rm-form-input" placeholder="03XX XXXXXXX" required>
+                    <input type="tel" id="qCustPhone" name="customer_phone" autocomplete="tel" class="rm-form-input" placeholder="03XX XXXXXXX" required>
                 </div>
                 <div>
                     <label class="rm-form-label" for="qCustCity">City *</label>
-                    <input type="text" id="qCustCity" class="rm-form-input" placeholder="e.g. Lahore, Karachi" required>
+                    <input type="text" id="qCustCity" name="city" autocomplete="address-level2" class="rm-form-input" placeholder="e.g. Lahore, Karachi" required>
                 </div>
             </div>
 
             <div style="margin-bottom: 12px;">
                 <label class="rm-form-label" for="qCustAddress">Complete Delivery Address *</label>
-                <input type="text" id="qCustAddress" class="rm-form-input" placeholder="House #, Street #, Mohalla / Sector" required>
+                <input type="text" id="qCustAddress" name="shipping_address" autocomplete="street-address" class="rm-form-input" placeholder="House #, Street #, Mohalla / Sector" required>
+            </div>
+
+            <div style="margin-bottom: 12px;">
+                <label class="rm-form-label" for="qCustEmail">Email Address <span style="font-weight: 400; color: #64748b;">(Optional &mdash; Confirmation Email ke liye)</span></label>
+                <input type="email" id="qCustEmail" name="customer_email" autocomplete="email" class="rm-form-input" placeholder="you@example.com">
             </div>
 
             <!-- Payment Method Notice (COD Only) -->
@@ -3353,6 +3358,22 @@
         const totalDisplay = document.getElementById('qTotalDisplay');
         if (totalDisplay) totalDisplay.textContent = 'Rs. ' + price.toLocaleString();
 
+        // Pre-fill saved customer details from previous order
+        try {
+            const rawProfile = localStorage.getItem('ambers_roots_customer_profile');
+            const savedProfile = rawProfile ? JSON.parse(rawProfile) : null;
+            if (savedProfile && typeof savedProfile === 'object') {
+                [['qCustName', 'name'], ['qCustPhone', 'phone'], ['qCustCity', 'city'], ['qCustAddress', 'address'], ['qCustEmail', 'email']].forEach(([elId, key]) => {
+                    const input = document.getElementById(elId);
+                    if (input && !input.value && typeof savedProfile[key] === 'string' && savedProfile[key].trim() !== '') {
+                        input.value = savedProfile[key].trim();
+                    }
+                });
+            }
+        } catch (e) {
+            // Ignore storage errors
+        }
+
         const modal = document.getElementById('quickOrderModal');
         if (modal) {
             modal.classList.add('active', 'is-open');
@@ -3380,6 +3401,7 @@
         const phone = document.getElementById('qCustPhone').value.trim();
         const city = document.getElementById('qCustCity').value.trim();
         const address = document.getElementById('qCustAddress').value.trim();
+        const email = document.getElementById('qCustEmail') ? document.getElementById('qCustEmail').value.trim() : '';
         const btn = document.getElementById('qSubmitBtn');
 
         if (!name || !phone || !city || !address) {
@@ -3407,12 +3429,25 @@
                 customer_name: name,
                 customer_phone: phone,
                 city: city,
-                shipping_address: address
+                shipping_address: address,
+                customer_email: email || null
             })
         })
         .then(res => res.json())
         .then(data => {
             if (data.success) {
+                try {
+                    const existingRaw = localStorage.getItem('ambers_roots_customer_profile');
+                    const existingProfile = existingRaw ? JSON.parse(existingRaw) : {};
+                    const mergedProfile = Object.assign(
+                        existingProfile && typeof existingProfile === 'object' ? existingProfile : {},
+                        { name: name, phone: phone, city: city, address: address, email: email }
+                    );
+                    localStorage.setItem('ambers_roots_customer_profile', JSON.stringify(mergedProfile));
+                } catch (e) {
+                    // Ignore storage errors
+                }
+
                 closeDirectOrderModal();
                 if (data.whatsapp_url) {
                     if (window.AmberAlert) {

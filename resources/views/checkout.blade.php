@@ -51,23 +51,23 @@
                             <label class="an-co-label" for="custName">Full Name <span class="an-req">*</span></label>
                             <div class="an-input-wrap">
                                 <i class="fa-regular fa-user an-input-icon"></i>
-                                <input type="text" id="custName" class="an-co-input" placeholder="e.g. Muhammad Usman" required>
+                                <input type="text" id="custName" name="customer_name" autocomplete="name" class="an-co-input" placeholder="e.g. Muhammad Usman" required>
                             </div>
                         </div>
                         <div class="an-co-field">
                             <label class="an-co-label" for="custPhone">Mobile Number (WhatsApp) <span class="an-req">*</span></label>
                             <div class="an-input-wrap">
                                 <i class="fa-solid fa-phone an-input-icon"></i>
-                                <input type="tel" id="custPhone" class="an-co-input" placeholder="03XX XXXXXXX" required>
+                                <input type="tel" id="custPhone" name="customer_phone" autocomplete="tel" class="an-co-input" placeholder="03XX XXXXXXX" required>
                             </div>
                         </div>
                     </div>
 
                     <div class="an-co-field" style="margin-top: 14px;">
-                        <label class="an-co-label" for="custEmail">Email Address <span class="an-opt">(Optional)</span></label>
+                        <label class="an-co-label" for="custEmail">Email Address <span class="an-opt">(Optional &mdash; Order &amp; Delivery Confirmation ke liye)</span></label>
                         <div class="an-input-wrap">
                             <i class="fa-regular fa-envelope an-input-icon"></i>
-                            <input type="email" id="custEmail" class="an-co-input" placeholder="you@example.com">
+                            <input type="email" id="custEmail" name="customer_email" autocomplete="email" class="an-co-input" placeholder="you@example.com">
                         </div>
                     </div>
                 </div>
@@ -86,7 +86,7 @@
                         <label class="an-co-label" for="custAddress">Street Address / House # <span class="an-req">*</span></label>
                         <div class="an-input-wrap">
                             <i class="fa-solid fa-house-chimney an-input-icon"></i>
-                            <input type="text" id="custAddress" class="an-co-input" placeholder="House #, Street #, Sector / Colony / Area" required>
+                            <input type="text" id="custAddress" name="shipping_address" autocomplete="street-address" class="an-co-input" placeholder="House #, Street #, Sector / Colony / Area" required>
                         </div>
                     </div>
 
@@ -95,14 +95,14 @@
                             <label class="an-co-label" for="custCity">City <span class="an-req">*</span></label>
                             <div class="an-input-wrap">
                                 <i class="fa-solid fa-city an-input-icon"></i>
-                                <input type="text" id="custCity" class="an-co-input" placeholder="e.g. Lahore, Karachi, Islamabad" required>
+                                <input type="text" id="custCity" name="city" autocomplete="address-level2" class="an-co-input" placeholder="e.g. Lahore, Karachi, Islamabad" required>
                             </div>
                         </div>
                         <div class="an-co-field">
                             <label class="an-co-label" for="custPostal">Postal / ZIP Code <span class="an-opt">(Optional)</span></label>
                             <div class="an-input-wrap">
                                 <i class="fa-solid fa-envelopes-bulk an-input-icon"></i>
-                                <input type="text" id="custPostal" class="an-co-input" placeholder="e.g. 54000">
+                                <input type="text" id="custPostal" name="postal_code" autocomplete="postal-code" class="an-co-input" placeholder="e.g. 54000">
                             </div>
                         </div>
                     </div>
@@ -111,9 +111,19 @@
                         <label class="an-co-label" for="custNotes">Delivery Notes / Landmark <span class="an-opt">(Optional)</span></label>
                         <div class="an-input-wrap">
                             <i class="fa-solid fa-clipboard-check an-input-icon"></i>
-                            <input type="text" id="custNotes" class="an-co-input" placeholder="Nearby famous landmark, school, bell instructions, etc.">
+                            <input type="text" id="custNotes" name="notes" autocomplete="off" class="an-co-input" placeholder="Nearby famous landmark, school, bell instructions, etc.">
                         </div>
                     </div>
+
+                    <div id="savedProfileNotice" style="display: none; margin-top: 14px; padding: 10px 14px; border-radius: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 0.8rem; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                        <span><i class="fa-solid fa-circle-check" style="margin-right: 6px;"></i>Aap ki saved delivery details auto-fill ho gayi hain.</span>
+                        <button type="button" onclick="clearSavedCustomerDetails()" style="background: none; border: none; color: #047857; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 0; font-size: 0.8rem;">Clear</button>
+                    </div>
+
+                    <label for="saveCustomerDetails" style="display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 0.82rem; color: #374151; cursor: pointer; user-select: none;">
+                        <input type="checkbox" id="saveCustomerDetails" checked style="width: 16px; height: 16px; accent-color: #1b4332; cursor: pointer;">
+                        <span>Next time faster checkout ke liye meri details is browser mein save rakhein</span>
+                    </label>
                 </div>
 
                 <!-- BOX 3: Payment Method (Cash on Delivery Only) -->
@@ -270,6 +280,11 @@
                 <span class="an-detail-label">Total Payable (COD)</span>
                 <strong class="an-detail-val" style="color: #1b4332; font-size: 1.3rem;" id="successTotalAmount">Rs. 0</strong>
             </div>
+        </div>
+
+        <div id="successEmailNotice" style="display: none; max-width: 540px; margin: 16px auto 0; padding: 12px 16px; border-radius: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 0.88rem; text-align: center;">
+            <i class="fa-solid fa-envelope-circle-check" style="margin-right: 6px;"></i>
+            <span id="successEmailNoticeText"></span>
         </div>
 
         <div class="an-success-actions">
@@ -2069,8 +2084,68 @@ body {
     let currentSubtotal = 0;
     let currentDiscount = 0;
 
+    const CUSTOMER_PROFILE_KEY = 'ambers_roots_customer_profile';
+
+    function loadSavedCustomerDetails() {
+        let saved = null;
+        try {
+            const raw = localStorage.getItem(CUSTOMER_PROFILE_KEY);
+            saved = raw ? JSON.parse(raw) : null;
+        } catch (e) {
+            return;
+        }
+        if (!saved || typeof saved !== 'object') {
+            return;
+        }
+
+        const fields = [
+            ['custName', 'name'],
+            ['custPhone', 'phone'],
+            ['custEmail', 'email'],
+            ['custAddress', 'address'],
+            ['custCity', 'city'],
+            ['custPostal', 'postal'],
+            ['custNotes', 'notes'],
+        ];
+
+        let filledAny = false;
+        fields.forEach(([id, key]) => {
+            const el = document.getElementById(id);
+            if (el && !el.value && typeof saved[key] === 'string' && saved[key].trim() !== '') {
+                el.value = saved[key].trim();
+                filledAny = true;
+            }
+        });
+
+        const notice = document.getElementById('savedProfileNotice');
+        if (notice && filledAny) {
+            notice.style.display = 'flex';
+        }
+    }
+
+    function clearSavedCustomerDetails() {
+        try {
+            localStorage.removeItem(CUSTOMER_PROFILE_KEY);
+        } catch (e) {
+            // Storage unavailable
+        }
+
+        ['custName', 'custPhone', 'custEmail', 'custAddress', 'custCity', 'custPostal', 'custNotes'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.value = '';
+            }
+        });
+
+        const notice = document.getElementById('savedProfileNotice');
+        if (notice) {
+            notice.style.display = 'none';
+        }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         renderCheckoutItemsPreview();
+        loadSavedCustomerDetails();
     });
 
     function sanitizeItemTitle(title) {
@@ -2243,6 +2318,7 @@ body {
         const address = document.getElementById('custAddress').value.trim();
         const city = document.getElementById('custCity').value.trim();
         const email = document.getElementById('custEmail') ? document.getElementById('custEmail').value.trim() : '';
+        const postal = document.getElementById('custPostal') ? document.getElementById('custPostal').value.trim() : '';
         const notes = document.getElementById('custNotes') ? document.getElementById('custNotes').value.trim() : '';
         const btn = document.getElementById('placeOrderBtn');
 
@@ -2310,6 +2386,37 @@ body {
                     waBtn.style.display = 'inline-flex';
                 } else if (waBtn) {
                     waBtn.style.display = 'none';
+                }
+
+                const emailNotice = document.getElementById('successEmailNotice');
+                const emailNoticeText = document.getElementById('successEmailNoticeText');
+                if (emailNotice && emailNoticeText) {
+                    if (data.email_sent && data.customer_email) {
+                        emailNoticeText.textContent = `Order confirmation email aap ke address (${data.customer_email}) par bhej di gayi hai.`;
+                        emailNotice.style.display = 'block';
+                    } else {
+                        emailNotice.style.display = 'none';
+                    }
+                }
+
+                // Save or clear customer profile for faster future checkouts
+                try {
+                    const saveCheckbox = document.getElementById('saveCustomerDetails');
+                    if (!saveCheckbox || saveCheckbox.checked) {
+                        localStorage.setItem(CUSTOMER_PROFILE_KEY, JSON.stringify({
+                            name: name,
+                            phone: phone,
+                            email: email,
+                            address: address,
+                            city: city,
+                            postal: postal,
+                            notes: notes,
+                        }));
+                    } else {
+                        localStorage.removeItem(CUSTOMER_PROFILE_KEY);
+                    }
+                } catch (e) {
+                    // Ignore storage errors in restricted browsing modes
                 }
 
                 // Clear cart in localStorage
